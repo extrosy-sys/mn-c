@@ -38,22 +38,32 @@
 <p class="back"><a href="/wirevitals/">← WireVitals</a></p>
 
 <h1>Privacy Policy — WireVitals</h1>
-<p class="meta">App published by Extrosy LLC · Last updated: 5 November 2026</p>
+<p class="meta">App published by Extrosy LLC · Effective and last updated: 3 December 2026</p>
 
 <p class="highlight">
   <strong>The short version:</strong> WireVitals has no accounts, no advertising, no analytics and
-  no tracking, and Extrosy runs no servers — so we receive nothing from you. To test your
+  no tracking, and Extrosy runs no servers for it to report to. To test your
   connection the app has to contact public test servers, which see your internet address the way
   any website does. Your results, reports and logs stay on your device unless you choose to share them.
-  If you buy WireVitals Pro, Google Play handles the purchase.
+  We hear from you only if you write to us, buy WireVitals Pro, review the app, join a test, or let your device send Google its crash reports.
+  Your rights, in the EU, the UK, the United States and everywhere else, are on
+  <a href="/privacy/">Extrosy's privacy page</a>, which is part of this policy.
 </p>
 
-<h2>What we collect</h2>
+<h2>What Extrosy receives</h2>
 <p>
-  <strong>Nothing.</strong> WireVitals does not send any information to Extrosy. There is no sign-in,
-  no advertising, no analytics and no crash-reporting service. Besides Google's standard Android
+  <strong>Nothing from the app by itself.</strong> There is no sign-in, no advertising, no analytics and no crash-reporting
+  service in it. Besides Google's standard Android
   libraries (AndroidX and Material Components) the app contains one more Google component: the
   <strong>Google Play Billing Library</strong>, which offers WireVitals Pro.
+</p>
+<p>
+  <strong>Send feedback</strong> (in Settings and Help) opens your own mail app with an email to us, filled in with the app
+  version, your device's model and its Android version. You see it all and can change it, and nothing goes until you press send. The
+  app's troubleshooting log is attached only if you choose that; it lists what the app ran, how long it took and any
+  errors, not your results. We then have your email address and what you wrote. What we do with it, how long we keep it, and the
+  order records and crash reports Google Play shows every developer, are described on
+  <a href="/privacy/">Extrosy's privacy page</a>.
 </p>
 
 <h2>Buying WireVitals Pro</h2>
@@ -62,7 +72,7 @@
   under your Google account and under Google's own terms and privacy policy. The app never sees your
   payment details: it asks Google Play only for the price and whether your account owns Pro, and
   remembers the answer on your device. Extrosy sees only the order records Google Play gives every
-  seller, and uses them only for refunds and support. The billing library may also send Google
+  seller, and uses them only for refunds, support, accounts and tax. The billing library may also send Google
   diagnostic information about its own working, as Google's policies describe.
 </p>
 
@@ -73,6 +83,11 @@
   the request itself, exactly as any website you visit does; what those services do with that is
   covered by their own privacy policies. WireVitals sends them no personal information beyond what
   the test needs, as listed here.
+</p>
+<p>
+  An internet address counts as personal information in many countries, and it can show roughly which area you are in.
+  The app sends it to these services only to run the tests you start, the monitor you switch on and the checks you schedule.
+  They are in the United States and other countries, so it may leave yours. Extrosy does not receive it, and nobody pays us for it.
 </p>
 <table>
   <thead><tr><th>What for</th><th>Who it talks to, and what is sent</th></tr></thead>
@@ -89,8 +104,8 @@
     <tr><td>Tools you run by hand</td><td>Only what you type: the host you ping, trace, scan or look up. <strong>IP whois</strong> asks IANA and the regional internet registries (RDAP), Team Cymru (by DNS) and ipwhois.io about the address you entered. <strong>Route map</strong> sends the addresses of the routers on the path to ipwhois.io, one at a time over HTTPS, to place them on the map. <strong>Check from outside</strong> sends the target you typed and the kind of test to <strong>Globalping</strong> (<code>api.globalping.io</code>), whose volunteer test points around the world run it. <strong>Globalping's measurements are public</strong>: anyone who has a measurement's link can see the target and the results, and they may be indexed by search engines. When the target is your own public address, the app asks first, every time. <strong>Test from the internet</strong>, on the waiting screen of a two-device test, sends your public address and the port to Globalping in the same way, and asks first every time. <strong>iperf3 speed test</strong> (Pro) talks only to the iperf3 server you pick - your own, or a public one run by others, such as the ones the app suggests - and sends or receives test data for the time you set.</td></tr>
     <tr><td>Buying Pro</td><td>Google Play (through the Play Store app on your device): the price, the purchase and whether your account owns Pro. See <em>Buying WireVitals Pro</em> above.</td></tr>
     <tr><td>Your router</td><td>UPnP / NAT-PMP requests to the router on your own network. The router check adds a test port opening for two minutes and removes it; if you turn on "Allow from internet", the "Two devices" waiting side asks the router to open its port for the session and closes it afterwards.</td></tr>
-    <tr><td>Two devices</td><td>Only the device you choose. Measurement packets, and the results of the run, are exchanged with it; the other device saves its log on that device.</td></tr>
-    <tr><td>The connection monitor</td><td>While you run it: a ping a second to your ping target, a kept-open HTTPS connection to <code>www.google.com</code>, a STUN request to Google every few seconds, DNS look-ups and the sign-in page test; with "Every router on the path" on, a traceroute to the ping target now and then and a ping every couple of seconds to each router on the way. The items you can switch off are listed on the Monitor screen.</td></tr>
+    <tr><td>Two devices</td><td>Only the device you choose. Measurement packets, and the results of the run, are exchanged with it; the other device saves its log on that device. <strong>Share invite</strong> puts this device's address, port and key in a message you send yourself, and <strong>Paste invite</strong> reads the clipboard only when you tap it. The messages between the devices are signed with the key but not encrypted, so someone able to watch the network between them could read them.</td></tr>
+    <tr><td>The connection monitor</td><td>While you run it: a ping a second to your ping target, a kept-open HTTPS connection to <code>www.google.com</code>, a STUN request to Google every few seconds, a new connection to Google, Cloudflare or Microsoft every 30 seconds, and once a minute a DNS look-up, the sign-in page test and a question to <code>api.ipify.org</code> for your public address; with "Every router on the path" on, a traceroute to the ping target now and then and a ping every couple of seconds to each router on the way. The items you can switch off are listed on the Monitor screen.</td></tr>
     <tr><td>Devices on this network</td><td>Only your own local network: pings, connection attempts and the standard discovery protocols devices answer (mDNS, SSDP/UPnP, NetBIOS). Nothing from the scan leaves your network.</td></tr>
   </tbody>
 </table>
@@ -108,12 +123,13 @@
 
 <h2>What is stored on your device</h2>
 <p>
-  Reports, logs, the history of past checks, your settings, the devices seen on each network (their
+  Reports, logs, a troubleshooting log of the app's own working, the history of past checks, your settings, the devices seen on each network (their
   names and hardware addresses, so a new device can be marked as new), simple notes per network
   (for example whether a sign-in page was ever seen there), the notes you add to a monitor run, the
   speeds you pay for if you enter them for the evidence report, and whether you own Pro. All of it lives in the app's private
-  storage, is never uploaded, and is removed when you uninstall the app. <strong>Reports &gt; Clean up</strong>
-  deletes reports and logs at any time.
+  storage, where Android keeps other apps out, and is never uploaded (Android's automatic backup is switched off for this app). It stays until you delete it or
+  uninstall the app. <strong>Reports &gt; Clean up</strong> deletes reports and logs at any time, and
+  Android's Settings &gt; Apps &gt; WireVitals &gt; Storage &gt; Clear storage deletes everything.
 </p>
 
 <h2>Links to other websites</h2>
@@ -155,22 +171,31 @@
 
 <h2>Children</h2>
 <p>
-  WireVitals is a general-audience network utility. Because it collects no personal information, it
-  does not knowingly collect data from children or anyone else.
+  WireVitals is a general-audience network utility, not aimed at children under 13, and we do not knowingly receive
+  personal information from them. A parent who thinks a child has written to us can ask us to delete it.
+</p>
+
+<h2>Your rights and the law where you live</h2>
+<p>
+  You can ask what we hold about you, get a copy, and have it corrected or deleted, wherever you live. We do not sell personal information or share it for advertising.
+  <a href="/privacy/">Extrosy's privacy page</a> says how to ask, how long we keep things, and gives the details required in the
+  European Economic Area, the United Kingdom and Switzerland, in California and the other US states, and in other countries.
 </p>
 
 <h2>Changes to this policy</h2>
 <p>
-  If this policy changes, the updated version will be posted at this same address with a new
-  "Last updated" date.
+  If this policy changes, the updated version is posted at this same address with a new date, and the change is listed here.
 </p>
+<ul>
+  <li><strong>3 December 2026:</strong> says what Send feedback puts in an email (earlier versions wrongly said we receive nothing), lists everything the monitor asks for, says that the two-device test is signed but not encrypted, and adds the rights page.</li>
+</ul>
 
 <h2>Contact</h2>
 <p>
   Questions about this policy? Email <a href="mailto:extrosy@gmail.com">extrosy@gmail.com</a>.
 </p>
 
-<footer>© 2026 Extrosy. WireVitals Privacy Policy. · <a href="/wirevitals/terms/">Terms of use</a> · <a href="/wirevitals/licenses/">Open-source notices</a></footer>
+<footer>© 2026 Extrosy LLC. WireVitals Privacy Policy. · <a href="/privacy/">Your rights</a> ·<a href="/wirevitals/terms/">Terms of use</a> · <a href="/wirevitals/licenses/">Open-source notices</a></footer>
 
 </body>
 </html>
