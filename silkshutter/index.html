@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SilkShutter — long-exposure photography, no tripod, just your phone</title>
-<meta name="description" content="SilkShutter stacks aligned video frames into real long-exposure photographs — silky waterfalls, light trails, vanished crowds — handheld, offline, up to 8K.">
-<meta property="og:title" content="SilkShutter — long exposure, no tripod">
-<meta property="og:description" content="Silky water, light trails, vanished crowds. Handheld long-exposure photography for Android, processed entirely on your phone.">
+<title>SilkShutter: long-exposure photos on your phone, no tripod needed</title>
+<meta name="description" content="SilkShutter combines aligned video frames into real long-exposure photos, with silky waterfalls, light trails and disappearing crowds. Handheld, offline, up to 8K.">
+<meta property="og:title" content="SilkShutter: long-exposure photos without a tripod">
+<meta property="og:description" content="Handheld long-exposure photography for Android, with silky water, light trails and disappearing crowds. Processed entirely on your phone.">
 <meta property="og:image" content="https://extrosy.com/silkshutter/img/hero.jpg">
 <meta property="og:url" content="https://extrosy.com/silkshutter/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -40,7 +40,6 @@
     font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.22em;
     text-transform: uppercase; color: var(--accent);
   }
-  .label::before { content: "— "; color: var(--dim); }
 
   /* ---------- hero ---------- */
   header { padding: 4.5rem 0 3.5rem; }
@@ -163,11 +162,11 @@
   <p class="brand"><b>SilkShutter</b> · by Extrosy</p>
   <div class="hero">
     <div>
-      <h1>Long exposure.<br>No tripod. No filters.<br><span class="silk">Just your phone.</span></h1>
+      <h1>Long-exposure photos<br><span class="silk">without a tripod or filters</span></h1>
       <p class="tagline">
-        SilkShutter stacks hundreds of aligned frames into a single photograph —
-        <b>silky waterfalls, light trails, vanished crowds</b> — steadied against your
-        handshake, frame by frame, entirely on your phone.
+        SilkShutter combines hundreds of aligned frames into a single photo, with
+        <b>silky waterfalls, light trails and disappearing crowds</b>. It corrects for
+        hand shake frame by frame, and everything happens on your phone.
       </p>
       <div class="cta">
         <span class="badge">COMING SOON TO GOOGLE PLAY</span>
@@ -217,26 +216,25 @@
     <p class="label">How it works</p>
     <h2>One exposure, built from hundreds of frames</h2>
     <p class="lede">
-      A traditional long exposure holds the shutter open — which means a tripod, an ND filter,
-      and one chance to get it right. SilkShutter instead records a stream of short, sharp frames
-      and <b>registers every frame to the scene</b> before blending, so the static world stays
-      tack-sharp while motion melts.
+      A traditional long exposure keeps the shutter open, so you need a tripod and an ND filter.
+      SilkShutter records a stream of short, sharp frames and <b>aligns every frame to the
+      scene</b> before blending. Still objects stay sharp while moving ones blur.
     </p>
     <div class="steps">
       <div class="step">
-        <span class="n">01 / CAPTURE</span>
-        <h3>Live or imported</h3>
-        <p>Point and hold for seconds or minutes — or import any video you've already shot and turn it into a long exposure after the fact.</p>
+        <span class="n">STEP 1</span>
+        <h3>Shoot live or import a video</h3>
+        <p>Hold your phone on the scene for seconds or minutes, or import a video you've already shot and turn it into a long exposure.</p>
       </div>
       <div class="step">
-        <span class="n">02 / ALIGN</span>
-        <h3>Steadied per frame</h3>
-        <p>Two alignment engines — an anchor-tracking mode and a dedicated no-anchor mode built for scenes that are mostly moving water — cancel your handshake frame by frame.</p>
+        <span class="n">STEP 2</span>
+        <h3>Align every frame</h3>
+        <p>Two alignment engines correct for hand shake frame by frame. One tracks a fixed point in the scene. The other is made for scenes that are mostly moving water.</p>
       </div>
       <div class="step">
-        <span class="n">03 / STACK</span>
-        <h3>Blended on the GPU</h3>
-        <p>Frames accumulate in all blend modes at once, live while you shoot — so you can switch the look before, during, or after the exposure.</p>
+        <span class="n">STEP 3</span>
+        <h3>Blend on the GPU</h3>
+        <p>Frames build up in every blend mode at once while you shoot, so you can change the look before, during or after the exposure.</p>
       </div>
     </div>
   </div>
@@ -245,13 +243,13 @@
 <section id="modes">
   <div class="wrap">
     <p class="label">Blend modes</p>
-    <h2>Five ways to melt time</h2>
+    <h2>Choose from five looks</h2>
     <div class="modes">
-      <div class="mode"><span class="name">AVERAGE</span><p>The classic ND-filter look — silky water, softened clouds, crowds fading to ghosts.</p></div>
-      <div class="mode"><span class="name">SUM</span><p>Light accumulates with an adjustable gain — a virtual aperture for night scenes.</p></div>
-      <div class="mode"><span class="name">LIGHTEN</span><p>Keeps the brightest pixel — light trails, star trails, fireworks.</p></div>
-      <div class="mode"><span class="name">DARKEN</span><p>Keeps the darkest pixel — erase bright moving objects from a scene.</p></div>
-      <div class="mode"><span class="name">TRAILS</span><p>Average plus an adjustable highlight streak — comet-tail motion.</p></div>
+      <div class="mode"><span class="name">AVERAGE</span><p>The classic ND-filter look, with silky water, soft clouds and crowds that fade away.</p></div>
+      <div class="mode"><span class="name">SUM</span><p>Adds up light with adjustable gain, like a wider aperture for night scenes.</p></div>
+      <div class="mode"><span class="name">LIGHTEN</span><p>Keeps the brightest pixel. Use it for light trails, star trails and fireworks.</p></div>
+      <div class="mode"><span class="name">DARKEN</span><p>Keeps the darkest pixel. Use it to remove bright moving objects from a scene.</p></div>
+      <div class="mode"><span class="name">TRAILS</span><p>Average plus an adjustable highlight streak, for comet-tail motion.</p></div>
     </div>
   </div>
 </section>
@@ -259,16 +257,16 @@
 <section id="features">
   <div class="wrap">
     <p class="label">Features</p>
-    <h2>A real camera instrument, not a filter app</h2>
+    <h2>Built like a camera, with full manual control</h2>
     <div class="grid">
-      <div class="feat"><h3>No tripod needed</h3><p>Per-frame registration keeps static detail sharp while motion blurs — shoot leaning on a railing or standing freehand.</p></div>
-      <div class="feat"><h3>Turn any video into a long exposure</h3><p>Import a clip, trim it, pick an alignment mode and output size, done. Hardware-accelerated decode handles big files fast.</p></div>
-      <div class="feat"><h3>Up to 8K output</h3><p>Import stacks render at up to 7680&times;4320 (Pro) with a fully GPU-resident pipeline — pixel-peep at 1:1.</p></div>
-      <div class="feat"><h3>Paint-mask compositor</h3><p>Painted a subject that should stay frozen? Brush or magic-wand it and that region comes from a single sharpest frame instead of the blur.</p></div>
-      <div class="feat"><h3>Camera-body dials</h3><p>Settings ride on draggable rulers with haptic detents — exposure, timer, zoom, and full manual optical exposure with real ISO and shutter stops.</p></div>
-      <div class="feat"><h3>Every lens</h3><p>Ultra-wide to tele to front camera — each lens is a first-class citizen in the zoom row.</p></div>
-      <div class="feat"><h3>Finish in-app</h3><p>Sharpen, film-style filters, and pinch-zoom review before saving a full-quality JPEG with proper camera EXIF (GPS optional, off by default).</p></div>
-      <div class="feat"><h3>Private by design</h3><p>No account, no network, no analytics. Photos go to your gallery and nowhere else — the app works in airplane mode.</p></div>
+      <div class="feat"><h3>No tripod needed</h3><p>Frame-by-frame alignment keeps still details sharp while motion blurs. Shoot freehand or leaning on a railing.</p></div>
+      <div class="feat"><h3>Turn any video into a long exposure</h3><p>Import a clip, trim it, then choose an alignment mode and output size. Hardware-accelerated decoding handles large files quickly.</p></div>
+      <div class="feat"><h3>Up to 8K output</h3><p>Imported videos render at up to 7680&times;4320 (Pro), processed entirely on the GPU.</p></div>
+      <div class="feat"><h3>Keep part of the scene sharp</h3><p>Brush or magic-wand an area you want to stay frozen, and that area is taken from the single sharpest frame.</p></div>
+      <div class="feat"><h3>Camera-style dials</h3><p>Adjust settings on draggable rulers with haptic clicks: exposure, timer, zoom, and full manual exposure with real ISO and shutter stops.</p></div>
+      <div class="feat"><h3>Every lens</h3><p>Ultra-wide, telephoto and front cameras are all available from the zoom row.</p></div>
+      <div class="feat"><h3>Finish in the app</h3><p>Sharpen, apply film-style filters and review with pinch-zoom, then save a full-quality JPEG with proper camera EXIF (GPS is optional and off by default).</p></div>
+      <div class="feat"><h3>Private by design</h3><p>No account, no network access and no analytics. Photos are saved to your gallery and nowhere else, and the app works in airplane mode.</p></div>
     </div>
   </div>
 </section>
@@ -276,15 +274,15 @@
 <section id="gallery">
   <div class="wrap">
     <p class="label">Shot with SilkShutter</p>
-    <h2>Straight off the phone</h2>
-    <p class="lede">Every image below was shot handheld with SilkShutter and saved in-app. No desktop editing.</p>
+    <h2>Photos straight from the phone</h2>
+    <p class="lede">Every image below was shot handheld with SilkShutter and saved in the app, with no desktop editing.</p>
     <div class="gallery">
-      <figure><img src="img/hero.jpg" alt="Sunlit forest creek, rapids rendered silky between sharp boulders" loading="lazy" width="1237" height="2200"><figcaption><b>Forest creek, midday.</b> Stacked from an imported 8K clip — boulders stay crisp while the rapids melt.</figcaption></figure>
+      <figure><img src="img/hero.jpg" alt="Sunlit forest creek, rapids rendered silky between sharp boulders" loading="lazy" width="1237" height="2200"><figcaption><b>Forest creek, midday.</b> Made from an imported 8K clip. The boulders stay crisp while the rapids blur.</figcaption></figure>
       <figure><img src="img/falls.jpg" alt="Waterfall over a rock ledge into a churning pool, rendered as soft veils" loading="lazy" width="787" height="1400"><figcaption><b>Falls at the overlook.</b> Handheld at the railing, Average mode.</figcaption></figure>
-      <figure><img src="img/spillway.jpg" alt="Sheet of water flowing over a dam spillway, glassy smooth" loading="lazy" width="787" height="1400"><figcaption><b>Spillway.</b> Fast sheet flow becomes glass; the wall keeps its texture.</figcaption></figure>
-      <figure><img src="img/rapids.jpg" alt="Whitewater rushing between rocks, water misty, rocks sharp" loading="lazy" width="787" height="1400"><figcaption><b>Whitewater.</b> The no-anchor engine, built for frames that are mostly moving water.</figcaption></figure>
-      <figure><img src="img/rocks.jpg" alt="Close-up of mossy rocks in a silky stream" loading="lazy" width="787" height="1400"><figcaption><b>Detail study.</b> Close focus — mossy stones tack-sharp inside flowing silk.</figcaption></figure>
-      <figure><img src="img/highway.jpg" alt="Highway traffic blurred with motion, shot from inside a moving car" loading="lazy" width="787" height="1400"><figcaption><b>At speed.</b> Shot from the passenger seat of a moving car — alignment locked onto the van ahead.</figcaption></figure>
+      <figure><img src="img/spillway.jpg" alt="Sheet of water flowing over a dam spillway, glassy smooth" loading="lazy" width="787" height="1400"><figcaption><b>Spillway.</b> Fast-flowing water turns glassy smooth while the wall keeps its texture.</figcaption></figure>
+      <figure><img src="img/rapids.jpg" alt="Whitewater rushing between rocks, water misty, rocks sharp" loading="lazy" width="787" height="1400"><figcaption><b>Whitewater.</b> Shot with the no-anchor engine, made for scenes that are mostly moving water.</figcaption></figure>
+      <figure><img src="img/rocks.jpg" alt="Close-up of mossy rocks in a silky stream" loading="lazy" width="787" height="1400"><figcaption><b>Close-up.</b> Mossy stones stay sharp in the flowing water.</figcaption></figure>
+      <figure><img src="img/highway.jpg" alt="Highway traffic blurred with motion, shot from inside a moving car" loading="lazy" width="787" height="1400"><figcaption><b>At speed.</b> Shot from the passenger seat of a moving car, with alignment locked onto the van ahead.</figcaption></figure>
     </div>
   </div>
 </section>
@@ -292,7 +290,7 @@
 <section id="pricing">
   <div class="wrap">
     <p class="label">Editions</p>
-    <h2>Free to shoot. Pro to go huge.</h2>
+    <h2>Free to use, with Pro for 4K and 8K</h2>
     <div class="tiers">
       <div class="tier">
         <h3>SilkShutter</h3>
@@ -307,7 +305,7 @@
         <h3>SilkShutter Pro</h3>
         <ul>
           <li>Everything in the free edition</li>
-          <li>4K output — live and import</li>
+          <li>4K output, live and from imported video</li>
           <li>8K output from imported video</li>
         </ul>
       </div>

@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Extrosy — small, private-by-design camera, creative &amp; network apps</title>
-<meta name="description" content="Extrosy builds computational-photography and creative apps that run entirely on your device — no accounts, no analytics, no cloud. SilkShutter, WireVitals, MotionAmp, PyroSim, and more.">
+<title>Extrosy: private camera, creative and network apps</title>
+<meta name="description" content="Extrosy makes camera, creative and network apps that run on your device, with no accounts, no analytics and no cloud. SilkShutter, WireVitals, MotionAmp, PyroSim and more.">
 <meta property="og:title" content="Extrosy">
-<meta property="og:description" content="Small, private-by-design camera and creative apps. Everything runs on your device — no accounts, no analytics, no cloud.">
+<meta property="og:description" content="Private camera, creative and network apps that run on your device, with no accounts, no analytics and no cloud.">
 <meta property="og:image" content="https://extrosy.com/silkshutter/img/hero.jpg">
 <meta property="og:url" content="https://extrosy.com/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -40,7 +40,6 @@
     font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.22em;
     text-transform: uppercase; color: var(--accent);
   }
-  .label::before { content: "— "; color: var(--dim); }
 
   /* ---------- hero ---------- */
   header { padding: 4.5rem 0 3.5rem; }
@@ -76,12 +75,20 @@
     padding: 1.7rem 1.8rem; display: flex; flex-direction: column;
   }
   .app.featured { border-color: var(--accent); grid-column: 1 / -1; }
+  /* A card with a product page: the border lights up under the pointer, the title is a
+     visible link and the button says where it goes. Cards without a page have none of these. */
+  .app.linked { transition: border-color 0.15s; }
+  .app.linked:hover { border-color: var(--accent); }
   .app .top { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; flex-wrap: wrap; }
   .app h3 {
     font-stretch: 70%; font-weight: 800; font-size: 1.35rem; letter-spacing: -0.01em;
   }
-  .app h3 a { color: var(--ink); }
-  .app h3 a:hover { color: var(--accent); text-decoration: none; }
+  .app h3 a {
+    color: var(--accent);
+    text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.2em;
+  }
+  .app h3 a::after { content: " \2192"; }
+  .app h3 a:hover { color: var(--ink); }
   .status {
     font-family: var(--mono); font-size: 0.68rem; letter-spacing: 0.15em;
     text-transform: uppercase; color: var(--dim);
@@ -91,7 +98,13 @@
   .app .platform { font-family: var(--mono); font-size: 0.72rem; color: var(--dim); letter-spacing: 0.08em; margin-top: 0.15rem; }
   .app p.desc { font-size: 0.95rem; color: var(--dim); margin-top: 0.8rem; }
   .app p.desc b { color: var(--ink); font-weight: 600; }
-  .app .more { margin-top: auto; padding-top: 1rem; font-family: var(--mono); font-size: 0.78rem; }
+  .app .more { margin-top: auto; padding-top: 1.2rem; font-family: var(--mono); font-size: 0.78rem; }
+  .app .more a {
+    display: inline-block; border: 1px solid var(--accent); color: var(--bg); background: var(--accent);
+    padding: 0.6rem 1rem; letter-spacing: 0.06em; font-weight: 500;
+  }
+  .app .more a:hover { background: transparent; color: var(--accent); text-decoration: none; }
+  .app .more.none { color: var(--dim); letter-spacing: 0.06em; }
 
   .featured .inner { display: grid; grid-template-columns: 1.25fr 0.75fr; gap: 2rem; align-items: center; }
   .featured .shot { border: 1px solid var(--line); padding: 8px; background: var(--bg); max-width: 300px; justify-self: end; }
@@ -119,26 +132,25 @@
 
 <header class="wrap">
   <p class="brand"><b>Extrosy</b></p>
-  <h1>Cameras that compute.<br><span class="hl">Apps that stay on your device.</span></h1>
+  <h1>Camera and network apps <span class="hl">that keep your data on your device</span></h1>
   <p class="tagline">
-    Extrosy builds small, focused camera and creative apps around one idea:
-    <b>your phone's sensor plus serious computation can do what used to take
-    dedicated gear</b> — and it can do it entirely offline, with no account,
-    no analytics, and no cloud.
+    Extrosy makes small, focused apps that use <b>your phone's camera and processing
+    power to do work that used to need dedicated equipment</b>. The camera apps work fully
+    offline, and no app needs an account, analytics or the cloud.
   </p>
 </header>
 
 <section id="apps">
   <div class="wrap">
-    <p class="label">The apps</p>
-    <h2>Shipping and in the workshop</h2>
+    <p class="label">Our apps</p>
+    <h2>Coming soon and in development</h2>
     <p class="lede">
-      One app is headed to Google Play now; the rest are working software in
-      active development, being tuned on real scenes before release.
+      SilkShutter is coming to Google Play soon. The others are working apps in
+      active development. Apps with a product page have a <b>View</b> button.
     </p>
 
     <div class="apps">
-      <div class="app featured">
+      <div class="app featured linked">
         <div class="inner">
           <div style="display:flex; flex-direction:column; min-width:0;">
             <div class="top">
@@ -147,35 +159,35 @@
             </div>
             <p class="platform">ANDROID · IOS PORT IN DEVELOPMENT</p>
             <p class="desc">
-              Real long-exposure photography with no tripod and no ND filters.
-              SilkShutter records a stream of short, sharp frames, registers every
-              frame to the scene to cancel your handshake, and blends them on the
-              GPU into a single photograph — <b>silky waterfalls, light trails,
-              vanished crowds</b> — live while you shoot, or from any video you
-              import. Output up to 8K, finished in-app.
+              Take real long-exposure photos without a tripod or ND filters.
+              SilkShutter records a stream of short, sharp frames, aligns each one
+              to cancel out hand shake, and blends them on the GPU into a single
+              photo. Get <b>silky waterfalls, light trails and disappearing
+              crowds</b>, live while you shoot or from any video you import.
+              Output up to 8K, with finishing tools built in.
             </p>
-            <p class="more"><a href="/silkshutter/">Full feature tour →</a></p>
+            <p class="more"><a href="/silkshutter/">View SilkShutter &rarr;</a></p>
           </div>
           <figure class="shot">
             <img src="/silkshutter/img/falls.jpg" alt="Waterfall rendered as silky white veils, shot handheld with SilkShutter" width="787" height="1400" loading="lazy">
-            <figcaption>Handheld, no tripod — straight off the phone.</figcaption>
+            <figcaption>Shot handheld with no tripod, straight from the phone.</figcaption>
           </figure>
         </div>
       </div>
 
-      <div class="app">
+      <div class="app linked">
         <div class="top">
           <h3><a href="/wirevitals/">WireVitals</a></h3>
           <span class="status">In development</span>
         </div>
         <p class="platform">ANDROID</p>
         <p class="desc">
-          Is it the Wi-Fi, the router, or the internet? WireVitals runs 27 checks in
-          about a minute and <b>explains in plain words what is actually wrong</b> —
-          then keeps watching for hours when the drops only happen sometimes. Plus a
-          two-device path test, a Wi-Fi analyser and 18 network tools.
+          Find out why your internet is slow. WireVitals runs 27 checks in about a
+          minute and <b>tells you in plain English what's wrong</b>. It can also
+          monitor your connection for hours to catch problems that come and go.
+          Includes a two-device test, a Wi-Fi analyser and 22 network tools.
         </p>
-        <p class="more"><a href="/wirevitals/">Feature tour →</a></p>
+        <p class="more"><a href="/wirevitals/">View WireVitals &rarr;</a></p>
       </div>
 
       <div class="app">
@@ -185,11 +197,12 @@
         </div>
         <p class="platform">ANDROID</p>
         <p class="desc">
-          A motion-microscope for your phone. MotionAmp measures the tiny motion
-          in a live camera feed with custom optical flow and <b>amplifies it until
-          you can see it</b> — structures swaying, machinery vibrating, things that
-          look perfectly still to the naked eye.
+          A motion microscope for your phone. MotionAmp measures tiny movements in
+          the live camera view and <b>amplifies them until you can see them</b>:
+          buildings swaying, machinery vibrating, and other things that look
+          perfectly still to the eye.
         </p>
+        <p class="more none">No product page yet</p>
       </div>
 
       <div class="app">
@@ -199,11 +212,12 @@
         </div>
         <p class="platform">ANDROID</p>
         <p class="desc">
-          Design fireworks shows on a phone. A GPU-rendered simulator with a
-          recursive firework builder — shells inside shells inside shells — plus
-          scenes, weather, and a piano-roll show editor that can
-          <b>choreograph an entire display to music, beat by beat</b>.
+          Design fireworks shows on your phone. A GPU-rendered simulator with a
+          builder for multi-stage fireworks (shells inside shells), plus scenes,
+          weather and a show editor that lets you
+          <b>choreograph a full display to music, beat by beat</b>.
         </p>
+        <p class="more none">No product page yet</p>
       </div>
 
       <div class="app">
@@ -213,11 +227,12 @@
         </div>
         <p class="platform">WINDOWS</p>
         <p class="desc">
-          The desktop original that SilkShutter grew out of. Turns video files
-          into long-exposure photographs on the GPU with 16-bit precision —
-          <b>the research bench where the alignment engines are invented</b>
-          before they ship on mobile.
+          The desktop app that SilkShutter grew out of. It turns video files
+          into long-exposure photos on the GPU with 16-bit precision.
+          <b>New alignment methods are developed here</b> before they reach
+          the mobile apps.
         </p>
+        <p class="more none">No product page yet</p>
       </div>
 
       <div class="app">
@@ -227,9 +242,10 @@
         </div>
         <p class="platform">IPHONE · METAL</p>
         <p class="desc">
-          A native port of SilkShutter to the iPhone — same alignment engines and
-          blend modes, rebuilt in Swift on Metal.
+          SilkShutter for iPhone, with the same alignment engines and blend
+          modes, rebuilt in Swift on Metal.
         </p>
+        <p class="more none">No product page yet</p>
       </div>
     </div>
   </div>
@@ -237,23 +253,23 @@
 
 <section id="ethos">
   <div class="wrap">
-    <p class="label">How they're built</p>
-    <h2>Private by design, not by policy</h2>
+    <p class="label">Our approach</p>
+    <h2>Private by design</h2>
     <div class="ethos">
       <div class="tenet">
-        <span class="n">01 / ON-DEVICE</span>
-        <h3>Everything runs locally</h3>
-        <p>Capture, processing, and output all happen on your device's own GPU. Every camera app works in airplane mode; WireVitals talks only to the test servers its privacy policy lists.</p>
+        <span class="n">ON YOUR DEVICE</span>
+        <h3>Everything runs on your device</h3>
+        <p>Capture, processing and output all happen on your device's own GPU. Every camera app works in airplane mode. WireVitals contacts only the test servers listed in its privacy policy.</p>
       </div>
       <div class="tenet">
-        <span class="n">02 / NO ACCOUNTS</span>
-        <h3>Nothing to sign up for</h3>
-        <p>No accounts, no analytics, no tracking. Your photos go to your gallery and nowhere else.</p>
+        <span class="n">NO ACCOUNT</span>
+        <h3>No sign-up required</h3>
+        <p>No accounts, no analytics and no tracking. Your photos are saved to your gallery and nowhere else.</p>
       </div>
       <div class="tenet">
-        <span class="n">03 / REAL INSTRUMENTS</span>
-        <h3>Tools, not filters</h3>
-        <p>Manual controls, honest processing, full-quality output with proper metadata — apps built like camera equipment, not toys.</p>
+        <span class="n">FULL CONTROL</span>
+        <h3>Built for serious use</h3>
+        <p>Manual controls, full-quality output and proper metadata. These apps are built to work like camera equipment.</p>
       </div>
     </div>
   </div>
