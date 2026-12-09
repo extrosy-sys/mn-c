@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>WireVitals — find out what is really wrong with your connection</title>
-<meta name="description" content="WireVitals runs 27 network checks in about a minute and explains, in plain words, whether the problem is your Wi-Fi, your router, your provider or something in between. It tests your NAT type for online games (Open, Moderate or Strict) and says what to change, then keeps watching when a problem only happens sometimes. Android, no account, no ads.">
-<meta property="og:title" content="WireVitals — is it the Wi-Fi, the router or the internet?">
-<meta property="og:description" content="27 checks in about a minute, explained in plain words. A monitor for the drops that only happen sometimes, a two-device path test, a Wi-Fi analyser and 22 network tools. No account, no ads, no analytics.">
+<title>WireVitals: Wi-Fi and internet troubleshooting for Android</title>
+<meta name="description" content="WireVitals runs 27 network checks in about a minute and tells you whether the problem is your Wi-Fi, your router or your provider. Test your NAT type for online gaming (Open, Moderate or Strict), monitor a connection that keeps dropping, and build a report for your provider. Android. No account, no ads.">
+<meta property="og:title" content="WireVitals: find out why your internet is slow">
+<meta property="og:description" content="27 checks in about a minute, with results in plain English. Includes a connection monitor, a two-device test, a Wi-Fi analyser and 22 network tools. No account, no ads, no analytics.">
 <meta property="og:url" content="https://extrosy.com/wirevitals/">
 <meta property="og:image" content="https://extrosy.com/wirevitals/img/two-call.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -43,7 +43,6 @@
     font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.22em;
     text-transform: uppercase; color: var(--accent);
   }
-  .label::before { content: "— "; color: var(--dim); }
 
   /* ---------- hero ---------- */
   header.wrap { padding-top: 4.5rem; padding-bottom: 3.5rem; }   /* .wrap's own padding would override a plain header rule */
@@ -165,14 +164,14 @@
   <p class="brand"><b>WireVitals</b> · by <a href="/">Extrosy</a></p>
   <div class="hero">
     <div>
-      <h1>Is it the Wi-Fi, the router, or the internet?<br><span class="hl">Now you'll know.</span></h1>
+      <h1>Find out why your internet is slow <span class="hl">in about a minute</span></h1>
       <p class="tagline">
-        WireVitals runs <b>27 checks in about a minute</b> and tells you, in plain words,
-        what is actually wrong with your connection — and <b>keeps watching for hours</b>
-        when the problem only shows up sometimes.
+        WireVitals runs <b>27 checks</b> on your Wi-Fi, router and internet connection, then
+        tells you in plain English what's wrong and what to do about it. For problems that come
+        and go, it can <b>monitor your connection for hours</b>.
       </p>
       <p class="tagline">
-        Stuck on Strict NAT? It tests your <b>NAT type for online games</b>, and says what to change.
+        For gamers, it <b>tests your NAT type</b> (Open, Moderate or Strict) and shows which setting to change.
       </p>
       <div class="cta">
         <span class="badge">ANDROID · IN DEVELOPMENT</span>
@@ -183,68 +182,68 @@
       <div class="verdict">
         <span class="pill warn">WARN</span><b>1 thing worth fixing</b>
         <p><b>Calls and games lag while the line is busy.</b> Latency climbs at half your
-        download speed — bufferbloat in the router. Turning on SQM / Smart Queue at about
-        85 Mbps would keep it flat.</p>
+        download speed, which points to bufferbloat in the router. Turning on SQM / Smart Queue
+        at about 85 Mbps would keep it flat.</p>
       </div>
       <ul class="rows">
-        <li><span class="pill pass">PASS</span><div><div class="name">Wi-Fi</div><div class="sum">Strong signal on 5 GHz, channel 36 — 2x2 MIMO, airtime 18% busy</div></div></li>
+        <li><span class="pill pass">PASS</span><div><div class="name">Wi-Fi</div><div class="sum">Strong signal on 5 GHz, channel 36, 2x2 MIMO, airtime 18% busy</div></div></li>
         <li><span class="pill pass">PASS</span><div><div class="name">Internet ping</div><div class="sum">0% loss, 14 ms, jitter 1.2 ms</div></div></li>
         <li><span class="pill info">INFO</span><div><div class="name">DNS cross-check</div><div class="sum">Your router answers DNS meant for 8.8.8.8 itself</div></div></li>
         <li><span class="pill pass">PASS</span><div><div class="name">Calls &amp; meetings</div><div class="sum">Teams and Meet media: 50/50 replies, jitter 3 ms</div></div></li>
         <li><span class="pill warn">WARN</span><div><div class="name">Latency under load</div><div class="sum">+140 ms at 50% of the line; flat at 25%</div></div></li>
-        <li><span class="pill pass">PASS</span><div><div class="name">Path MTU</div><div class="sum">1492 bytes, and routers report it properly — no black hole</div></div></li>
+        <li><span class="pill pass">PASS</span><div><div class="name">Path MTU</div><div class="sum">1492 bytes, no black hole</div></div></li>
       </ul>
-      <figcaption>Example result, drawn for this page — the app shows one row per check.</figcaption>
+      <figcaption>Example result. The app shows one row for every check.</figcaption>
     </figure>
   </div>
 </header>
 
 <section id="games">
   <div class="wrap">
-    <p class="label">For online games</p>
-    <h2>Strict NAT? Find out why, and what to change.</h2>
+    <p class="label">For gamers</p>
+    <h2>See what's causing a Strict NAT and what to change</h2>
     <p class="lede">
-      When friends can't join your lobby or voice chat won't connect, the usual suspect is your <b>NAT type</b>: how your
-      router shares one public address among your devices. WireVitals tests it from your phone, with <b>no console and no game
-      needed</b>, and answers in the words consoles use. Run it on the same Wi-Fi as your console, because the phone goes through the same router.
+      When friends can't join your lobby or voice chat won't connect, your <b>NAT type</b> is usually the cause.
+      WireVitals tests it from your phone, with <b>no console or game needed</b>, and reports it the way
+      your console does: Open, Moderate or Strict. Run it on the same Wi-Fi as your console for the most relevant result.
     </p>
     <div class="grid">
-      <div class="feat"><h3>Open</h3><p>Other players can reach you, because your router opens ports when a game asks. WireVitals really tries it, so this is not a guess. PlayStation calls it Type 2, or Type 1 with no router at all.</p></div>
-      <div class="feat"><h3>Moderate</h3><p>An ordinary router that won't open ports, or two routers in a row. Most matches work, but players behind a strict NAT may not reach you. The fix: turn on UPnP, forward the game's ports, or put one router in bridge mode.</p></div>
-      <div class="feat"><h3>Strict</h3><p>Type 3. Your provider or mobile carrier shares your address, your router gives each destination a different port, or UDP is blocked. Each has a different fix, so WireVitals names the one you have.</p></div>
-      <div class="feat"><h3>Delay and lag</h3><p>Delay to AWS game-server regions worldwide, Steam's relays and nearby Discord voice regions, how steady your ping is, and how much lag you get when the line is busy.</p></div>
-      <div class="feat"><h3>Game services</h3><p>Whether Xbox, PlayStation, Nintendo, Steam and Discord can be reached from your network, and a real game server answering on its own port.</p></div>
-      <div class="feat"><h3>Can the other side reach you?</h3><p>The waiting device shows its private and public address, port and key, and can test a real connection from the internet. On mobile data it usually can't be reached: the app says so, and what to do instead.</p></div>
+      <div class="feat"><h3>Open</h3><p>Other players can connect to you. WireVitals confirms this by asking your router to open a port, the same way a game does. PlayStation calls this Type 2, or Type 1 if you have no router.</p></div>
+      <div class="feat"><h3>Moderate</h3><p>Your router won't open ports, or you have two routers in a row. Most matches work, but some players may not be able to connect to you. To fix it, turn on UPnP, forward the game's ports, or put one router in bridge mode.</p></div>
+      <div class="feat"><h3>Strict</h3><p>PlayStation's Type 3. Your provider is sharing your address, your router uses a different port for each destination, or UDP is blocked. The fix is different for each, and WireVitals tells you which one you have.</p></div>
+      <div class="feat"><h3>Ping and lag</h3><p>Latency to AWS game-server regions worldwide, Steam relays and nearby Discord voice regions. Also shows how steady your ping is and how much lag you get when your connection is busy.</p></div>
+      <div class="feat"><h3>Game services</h3><p>Checks that Xbox, PlayStation, Nintendo, Steam and Discord are reachable from your network, and connects to a live game server on its game port.</p></div>
+      <div class="feat"><h3>Incoming connections</h3><p>The waiting device shows its private and public address, port and key, and can run a real connection test from the internet. On mobile data, incoming connections usually don't work. The app tells you when that's the case and what to do instead.</p></div>
     </div>
-    <p class="lede" style="font-size:.85rem;color:var(--dim);margin-top:1.6rem">All of this is in the free version. It is WireVitals' own test, so a console's own test has the final word. WireVitals is not affiliated with Microsoft, Sony, Nintendo, Valve or Discord; their names only say what is tested.</p>
+    <p class="lede" style="font-size:.85rem;color:var(--dim);margin-top:1.6rem">All of this is included in the free version. Results come from WireVitals' own tests and may differ from your console's built-in test. WireVitals is not affiliated with Microsoft, Sony, Nintendo, Valve or Discord. Their names are used only to describe what is tested.</p>
   </div>
 </section>
 
 <section id="how">
   <div class="wrap">
     <p class="label">How it works</p>
-    <h2>Measure everything. Explain it like a person would.</h2>
+    <h2>Test every part of your connection with one tap</h2>
     <p class="lede">
-      "The internet is slow" can mean a weak Wi-Fi channel, a router that queues too much,
-      a provider sharing one address between hundreds of homes, or a DNS server that has
-      stopped answering. WireVitals checks <b>each link in the chain separately</b>, so the
-      answer names the part that is actually broken.
+      Slow internet has many possible causes: weak Wi-Fi, an overloaded router, a provider
+      that shares one address between hundreds of homes, or a DNS server that has stopped
+      responding. WireVitals tests <b>each part of your connection separately</b> and shows
+      you which one is causing the problem.
     </p>
     <div class="steps">
       <div class="step">
-        <span class="n">01 / CHECK</span>
-        <h3>27 checks, one tap</h3>
-        <p>Wi-Fi, router, DNS, the path out to the internet, NAT, speed, latency under load and more — each row appears the moment its check starts, with its findings as they come in.</p>
+        <span class="n">STEP 1</span>
+        <h3>Run 27 checks with one tap</h3>
+        <p>Wi-Fi, router, DNS, your route to the internet, NAT, speed, latency under load and more. Results appear live as each check runs.</p>
       </div>
       <div class="step">
-        <span class="n">02 / EXPLAIN</span>
-        <h3>A diagnosis, not a number</h3>
-        <p>A plain-English verdict names the root cause and what to do about it, and a card says what the line is good for right now — 4K video, calls, gaming, big uploads. Tap any row for the tables, charts and raw measurements behind it — and re-run that one check.</p>
+        <span class="n">STEP 2</span>
+        <h3>Get a clear diagnosis</h3>
+        <p>See the cause of the problem and what to do about it, in plain English. A summary card shows what your connection can handle right now: 4K video, calls, gaming and large uploads. Tap any result for tables, charts and raw measurements, or to run that check again.</p>
       </div>
       <div class="step">
-        <span class="n">03 / WATCH</span>
-        <h3>For the drops that come and go</h3>
-        <p>Leave the monitor running for hours, screen off, and get an alert the moment the connection drops. Every hiccup is logged with its time and its cause — so "it dropped at 9:40" becomes evidence.</p>
+        <span class="n">STEP 3</span>
+        <h3>Monitor problems that come and go</h3>
+        <p>Leave the monitor running for hours with the screen off and get an alert when your connection drops. Every drop is logged with its time and cause, so you have a record to show your provider.</p>
       </div>
     </div>
   </div>
@@ -253,81 +252,81 @@
 <section id="peer">
   <div class="wrap">
     <p class="label">Two devices</p>
-    <h2>Measure the path between two devices, live</h2>
+    <h2>Test the connection between two devices</h2>
     <p class="lede">
-      A speed test to a distant server cannot say <b>which end</b> of a connection is at fault. Put WireVitals on two
-      devices: one waits, the other connects and measures everything between them — loss in each direction, a call's
-      worth of packets scored like a real call, the speed each way with the delay timed as it climbs, and how long the
-      network keeps a quiet connection alive. Every figure is drawn the moment it is measured.
+      A regular speed test can't tell you <b>which end</b> of a connection has the problem. Install WireVitals
+      on two devices and measure everything between them: packet loss in each direction, call quality, speed
+      each way with latency, and how long the network keeps an idle connection open. Results update live as
+      the test runs.
     </p>
     <div class="shots">
-      <figure><img src="img/two-path.webp" alt="WireVitals measuring the path to another device: packets flowing both ways, 1 ms round trip, none lost" loading="lazy" width="540" height="1200"><figcaption><b>THE PATH</b>Ten packets a second each way. A lost one is drawn on the direction it vanished in.</figcaption></figure>
-      <figure><img src="img/two-call.webp" alt="Tiles showing call quality 4.4 MOS out and back, SIP ALG none, 0% loss each way" loading="lazy" width="540" height="1200"><figcaption><b>CALL QUALITY</b>Twenty seconds of call-sized packets, scored each way (MOS) — and a check for a router that rewrites calls (SIP ALG).</figcaption></figure>
-      <figure><img src="img/two-speed.webp" alt="Speed step: 16 Mbps away from this device and ramping up, delay 2 ms" loading="lazy" width="540" height="1200"><figcaption><b>SPEED, RAMPED</b>Each direction starts slow and doubles until the line is full, while the delay is timed.</figcaption></figure>
-      <figure><img src="img/two-ramp.webp" alt="Chart of download and upload speed ramping up with the round-trip delay plotted alongside" loading="lazy" width="540" height="1200"><figcaption><b>SPEED AND DELAY</b>Flat delay means a busy line won't hurt calls and games; where it climbs is the speed to stay under.</figcaption></figure>
-      <figure><img src="img/two-idle.webp" alt="Idle connection test: two quiet UDP connections held open, one already confirmed alive" loading="lazy" width="540" height="1200"><figcaption><b>QUIET CONNECTIONS</b>How long the network remembers a silent connection — why calls and games drop after a pause.</figcaption></figure>
-      <figure><img src="img/two-report.webp" alt="Saved report with tables for round trip, loss, packet size, speed each way and idle connection lifetimes" loading="lazy" width="540" height="1200"><figcaption><b>THE REPORT</b>Every run is saved with its tables, charts and verdict, ready to share.</figcaption></figure>
-      <figure><img src="img/survey.webp" alt="Wi-Fi speed survey: live download and upload chart with rooms marked as Kitchen, Office and Bedroom" loading="lazy" width="540" height="1200"><figcaption><b>SPEED SURVEY</b>Walk room to room with the other device waiting. Mark each spot; the report compares the rooms.</figcaption></figure>
+      <figure><img src="img/two-path.webp" alt="WireVitals measuring the path to another device: packets flowing both ways, 1 ms round trip, none lost" loading="lazy" width="540" height="1200"><figcaption><b>THE PATH</b>Ten packets a second in each direction. Lost packets are shown in the direction they were lost.</figcaption></figure>
+      <figure><img src="img/two-call.webp" alt="Tiles showing call quality 4.4 MOS out and back, SIP ALG none, 0% loss each way" loading="lazy" width="540" height="1200"><figcaption><b>CALL QUALITY</b>A 20-second test call, scored in each direction (MOS). Also checks for a router that modifies call traffic (SIP ALG).</figcaption></figure>
+      <figure><img src="img/two-speed.webp" alt="Speed step: 16 Mbps away from this device and ramping up, delay 2 ms" loading="lazy" width="540" height="1200"><figcaption><b>SPEED TEST</b>Speed starts low and doubles in each direction until the connection is full, with latency measured throughout.</figcaption></figure>
+      <figure><img src="img/two-ramp.webp" alt="Chart of download and upload speed ramping up with the round-trip delay plotted alongside" loading="lazy" width="540" height="1200"><figcaption><b>SPEED AND LATENCY</b>If latency stays flat, a busy connection won't affect calls or games. If it rises, the chart shows the speed to stay below.</figcaption></figure>
+      <figure><img src="img/two-idle.webp" alt="Idle connection test: two quiet UDP connections held open, one already confirmed alive" loading="lazy" width="540" height="1200"><figcaption><b>IDLE CONNECTIONS</b>Shows how long your network keeps an idle connection open. Short timeouts are a common reason calls and games drop after a pause.</figcaption></figure>
+      <figure><img src="img/two-report.webp" alt="Saved report with tables for round trip, loss, packet size, speed each way and idle connection lifetimes" loading="lazy" width="540" height="1200"><figcaption><b>THE REPORT</b>Every test is saved with its tables, charts and verdict, ready to share.</figcaption></figure>
+      <figure><img src="img/survey.webp" alt="Wi-Fi speed survey: live download and upload chart with rooms marked as Kitchen, Office and Bedroom" loading="lazy" width="540" height="1200"><figcaption><b>SPEED SURVEY</b>Walk from room to room and mark each spot. The report compares the speed in each room.</figcaption></figure>
       <div class="aside">
-        <h3>How it's set up</h3>
-        <p>On one device, tap <b>Wait for the other device</b>. On the other, tap <b>Find</b> — on the same Wi-Fi it
-        turns up by itself — then <b>Start measuring</b>.</p>
-        <p>The waiting side shows a key for the other to type; on your own Wi-Fi you can switch it off. To measure
-        across the internet, turn on <b>Allow from internet</b> and it asks its router to open the port for the session.
-        <b>Share invite</b> sends the address and key in a message; <b>Paste invite</b> on the other device fills them in.</p>
-        <p>Waiting is always free. On the connecting side a free run lasts 30 seconds; the full test is part of
-        <a href="#pro">Pro</a>.</p>
+        <h3>How to set it up</h3>
+        <p>On one device, tap <b>Wait for the other device</b>. On the other, tap <b>Find</b>, then
+        <b>Start measuring</b>. Devices on the same Wi-Fi are found automatically.</p>
+        <p>The waiting device shows a key to enter on the other device. You can turn the key off on your own Wi-Fi.
+        To test across the internet, turn on <b>Allow from internet</b> and the app asks your router to open a port for the session.
+        <b>Share invite</b> sends the address and key in a message, and <b>Paste invite</b> fills them in on the other device.</p>
+        <p>Waiting is always free. On the connecting device, a free test runs for 30 seconds. The full test is
+        included in <a href="#pro">Pro</a>.</p>
       </div>
     </div>
-    <p class="shots-note">Screens from the app in an Android emulator, measuring against a second device on the same computer — so the addresses shown are the emulator's own.</p>
+    <p class="shots-note">Screenshots are from an Android emulator testing against a second device on the same computer, so the addresses shown belong to the emulator.</p>
   </div>
 </section>
 
 <section id="checks">
   <div class="wrap">
     <p class="label">What it checks</p>
-    <h2>From the Wi-Fi radio to the far end of the internet</h2>
+    <h2>Everything from your Wi-Fi signal to the wider internet</h2>
     <div class="grid">
-      <div class="feat"><h3>Wi-Fi, properly</h3><p>Signal steadiness, band and channel width, how busy the access point says its airtime is, roaming, security, and how many MIMO streams the link really uses.</p></div>
-      <div class="feat"><h3>Your router and its DHCP</h3><p>Loss and jitter to the router, the DHCP server and the lease it hands out, and any extra IPv6 router announcing itself on the network.</p></div>
-      <div class="feat"><h3>The path out</h3><p>Ping, jitter and loss to the internet, a hop-by-hop traceroute that spots carrier-grade and double NAT, and a path-MTU test that finds the "black holes" that stall VPNs.</p></div>
-      <div class="feat"><h3>DNS you can trust</h3><p>Your DNS against Google, Cloudflare and Quad9 — including whether your router quietly answers in their place.</p></div>
-      <div class="feat"><h3>Speed with the delay that matters</h3><p>Download and upload graphed every half second, then the line held at 25, 50 and 75% while latency is measured: bufferbloat, with the SQM setting that fixes it.</p></div>
-      <div class="feat"><h3>Calls &amp; meetings</h3><p>Real media tests against Microsoft Teams' and Google Meet's own relays — round trip, jitter and loss graded against Microsoft's published limits.</p></div>
-      <div class="feat"><h3>Gaming readiness</h3><p>NAT type in console words (Open / Moderate / Strict), a real test of whether your router opens ports, latency to AWS game-server regions worldwide, Steam relay and nearby Discord voice region, lag while the line is busy, and Xbox Live, PlayStation Network, Nintendo, Steam and Discord reachability.</p></div>
-      <div class="feat"><h3>Tampering &amp; attacks</h3><p>Login-stealing name poisoners, forged DNS answers, certificates re-signed by something in the middle, HTTPS being stripped, and sign-in pages that ask for a password without encryption.</p></div>
-      <div class="feat"><h3>VPNs and proxies</h3><p>With a VPN up: does your web traffic, your DNS or your IPv6 leak around it?</p></div>
+      <div class="feat"><h3>Wi-Fi</h3><p>Signal stability, band and channel width, how busy your access point reports its airtime to be, roaming, security, and the number of MIMO streams in use.</p></div>
+      <div class="feat"><h3>Router and DHCP</h3><p>Packet loss and jitter to your router, your DHCP server and lease, and any extra IPv6 router on the network.</p></div>
+      <div class="feat"><h3>Your route to the internet</h3><p>Ping, jitter and packet loss, plus a hop-by-hop traceroute that spots carrier-grade NAT and double NAT. A path MTU test finds the packet-size problems that cause VPNs to stall.</p></div>
+      <div class="feat"><h3>DNS</h3><p>Compares your DNS with Google, Cloudflare and Quad9, and detects when your router answers in their place.</p></div>
+      <div class="feat"><h3>Speed and latency</h3><p>Download and upload speeds charted every half second, then latency measured at 25%, 50% and 75% of your top speed. Finds bufferbloat and suggests the SQM setting to fix it.</p></div>
+      <div class="feat"><h3>Calls &amp; meetings</h3><p>Tests against the media relays used by Microsoft Teams and Google Meet. Round-trip time, jitter and packet loss are graded against Microsoft's published limits.</p></div>
+      <div class="feat"><h3>Gaming</h3><p>NAT type in console terms (Open, Moderate or Strict), a test of whether your router opens ports, latency to AWS game-server regions worldwide, Steam relays and nearby Discord voice regions, lag under load, and whether Xbox Live, PlayStation Network, Nintendo, Steam and Discord are reachable.</p></div>
+      <div class="feat"><h3>Security</h3><p>Checks for name-poisoning attacks that steal logins, forged DNS answers, certificates re-signed by something in the middle, HTTPS being removed, and sign-in pages that ask for a password without encryption.</p></div>
+      <div class="feat"><h3>VPNs and proxies</h3><p>With a VPN connected, checks whether your web traffic, DNS or IPv6 is leaking outside it.</p></div>
     </div>
   </div>
 </section>
 
 <section id="screens">
   <div class="wrap">
-    <p class="label">In the app</p>
-    <h2>Plain answers, live charts</h2>
+    <p class="label">Screenshots</p>
+    <h2>Clear results and live charts</h2>
     <div class="shots">
-      <figure><img src="img/check.webp" alt="Check Internet results: a row per check with PASS, INFO and WARN pills and a one-line finding each" loading="lazy" width="540" height="1200"><figcaption><b>CHECK INTERNET</b>One row per check, each finding in plain words. Warnings are yellow, failures red.</figcaption></figure>
-      <figure><img src="img/monitor.webp" alt="Monitor: live internet latency chart with spikes labelled, and every router on the path" loading="lazy" width="540" height="1200"><figcaption><b>MONITOR</b>A ping a second, with spikes and drops labelled. With Pro it also watches every router on the path.</figcaption></figure>
-      <figure><img src="img/tools.webp" alt="Tools list: ping, traceroute, route map, check from outside, TCP traceroute, DNS lookup and more" loading="lazy" width="540" height="1200"><figcaption><b>TOOLS</b>The usual network tools, each remembering what you last typed.</figcaption></figure>
-      <figure><img src="img/system.webp" alt="System tab: a minute of CPU, memory and Wi-Fi traffic graphs" loading="lazy" width="540" height="1200"><figcaption><b>SYSTEM</b>A minute of CPU, memory and traffic — is it the phone, not the network?</figcaption></figure>
+      <figure><img src="img/check.webp" alt="Check Internet results: a row per check with PASS, INFO and WARN pills and a one-line finding each" loading="lazy" width="540" height="1200"><figcaption><b>CHECK INTERNET</b>One row per check with a plain-English result. Warnings are yellow and failures are red.</figcaption></figure>
+      <figure><img src="img/monitor.webp" alt="Monitor: live internet latency chart with spikes labelled, and every router on the path" loading="lazy" width="540" height="1200"><figcaption><b>MONITOR</b>One ping per second, with spikes and drops labelled. Pro also tracks every router along the route.</figcaption></figure>
+      <figure><img src="img/tools.webp" alt="Tools list: ping, traceroute, route map, check from outside, TCP traceroute, DNS lookup and more" loading="lazy" width="540" height="1200"><figcaption><b>TOOLS</b>Standard network tools that remember what you last entered.</figcaption></figure>
+      <figure><img src="img/system.webp" alt="System tab: a minute of CPU, memory and Wi-Fi traffic graphs" loading="lazy" width="540" height="1200"><figcaption><b>SYSTEM</b>One minute of CPU, memory and network activity, to rule out the phone itself.</figcaption></figure>
     </div>
-    <p class="shots-note">Emulator screenshots. The emulator's own route to the internet is slow, which is what the monitor is catching here.</p>
+    <p class="shots-note">Emulator screenshots. The emulator's own internet connection is slow, which is what the monitor shows here.</p>
   </div>
 </section>
 
 <section id="more">
   <div class="wrap">
-    <p class="label">Beyond the one-minute check</p>
-    <h2>The rest of the toolbox</h2>
+    <p class="label">More features</p>
+    <h2>A complete network toolkit</h2>
     <div class="modes">
-      <div class="mode"><span class="name">MONITOR</span><h3>Watch a flaky connection for hours</h3><p>Internet pings, plus the watchers you pick — your router, a long-lived connection, a call-style UDP keepalive, DNS, Wi-Fi roaming — with a live latency chart and an event log you can share. It can time <b>every router on the path</b> the whole while, so an outage shows where it starts; add notes as you go, get <b>alerts</b> when it drops and comes back, and turn days of runs into an <b>evidence report</b> for your provider. <b>Runs with the screen off.</b></p></div>
-      <div class="mode"><span class="name">TWO DEVICES</span><h3>Measure the path between two phones</h3><p>Loss in each direction, how long the network keeps idle connections alive, a speed ramp that times the delay as it climbs, and a 20-second call test with a <b>MOS voice score</b> and SIP ALG detection — all drawn live.</p></div>
-      <div class="mode"><span class="name">WI-FI ANALYSER</span><h3>See the air around you</h3><p>Every nearby network drawn across the frequencies it really occupies, a spectrum waterfall, airtime per channel, and a walk-the-house speed survey (with a second device) that says whether a dead spot is weak signal or busy air.</p></div>
-      <div class="mode"><span class="name">DEVICES</span><h3>Who is on this network</h3><p>Every device found, its maker and likely kind, open ports — and a <b>NEW</b> badge on anything never seen on this network before.</p></div>
-      <div class="mode"><span class="name">HISTORY</span><h3>Trends over days</h3><p>Every full check is kept. Charts and a day-by-day table show which problem keeps coming back and whether evenings are slower — with an optional check every few hours.</p></div>
-      <div class="mode"><span class="name">SYSTEM</span><h3>Is it the phone, not the network?</h3><p>A minute of CPU, memory and traffic, one reading a second — because a phone flat out on CPU stutters calls exactly like a bad line.</p></div>
+      <div class="mode"><span class="name">MONITOR</span><h3>Track an unreliable connection for hours</h3><p>Pings the internet and watches the extras you choose: your router, a long-lived connection, a call-style UDP keepalive, DNS and Wi-Fi roaming. Includes a live latency chart and an event log you can share. It can also track <b>every router along the route</b> to show where an outage starts. Add notes as you go, get <b>alerts</b> when the connection drops and returns, and turn days of results into an <b>evidence report</b> for your provider. <b>Runs with the screen off.</b></p></div>
+      <div class="mode"><span class="name">TWO DEVICES</span><h3>Test the connection between two phones</h3><p>Packet loss in each direction, idle connection timeouts, a speed test that tracks latency as the speed ramps up, and a 20-second call test with a <b>MOS voice score</b> and SIP ALG detection. All shown live.</p></div>
+      <div class="mode"><span class="name">WI-FI ANALYSER</span><h3>See every network around you</h3><p>Nearby networks shown on the frequencies they use, a spectrum waterfall, airtime per channel, and a room-by-room speed survey (with a second device) that shows whether a dead spot is caused by weak signal or a crowded channel.</p></div>
+      <div class="mode"><span class="name">DEVICES</span><h3>See what's on your network</h3><p>Lists every device found with its manufacturer, likely type and open ports. Anything not seen on this network before gets a <b>NEW</b> badge.</p></div>
+      <div class="mode"><span class="name">HISTORY</span><h3>Track trends over time</h3><p>Every full check is saved. Charts and a day-by-day table show which problems keep coming back and whether evenings are slower. You can also schedule a check every few hours.</p></div>
+      <div class="mode"><span class="name">SYSTEM</span><h3>Rule out your phone</h3><p>One minute of CPU, memory and network activity, updated every second. A phone with a maxed-out CPU can make calls stutter the same way a bad connection does.</p></div>
     </div>
-    <p class="lede" style="margin-top:2.4rem"><b>22 tools</b> for checking one thing by hand, a page of useful websites (outage reports, status pages, other speed tests) — and a home-screen widget and quick-settings tile that run a check in one tap:</p>
+    <p class="lede" style="margin-top:2.4rem">Plus <b>22 tools</b> for one-off checks, a page of useful links (outage reports, status pages and other speed tests), and a home-screen widget and quick-settings tile that run a check with one tap:</p>
     <div class="tools">
       <span>Ping</span><span>Traceroute</span><span>Route map</span><span>TCP traceroute</span><span>DNS lookup</span><span>DNS speed</span>
       <span>Port check</span><span>Full port scan</span><span>Router port openings</span><span>Web request</span><span>TLS certificate</span><span>Whois</span>
@@ -339,23 +338,23 @@
 
 <section id="pro">
   <div class="wrap">
-    <p class="label">Free, with an upgrade</p>
-    <h2>Finding the problem is free. Pro is for watching it and proving it.</h2>
+    <p class="label">Pricing</p>
+    <h2>Free to use, with a one-time upgrade to Pro</h2>
     <div class="ethos">
       <div class="tenet">
         <span class="n">FREE</span>
-        <h3>Everything to find it</h3>
-        <p>Check Internet with every check, as often as you like; every tool but iperf3, the signal meter and Check from outside included; the Wi-Fi analyser, the device scan, System, reports, the widget and tile — and being the waiting side of a two-device test. Monitor runs last 30 minutes; a two-device test or a speed survey runs for 30 seconds, once every 15 minutes.</p>
+        <h3>Find the problem</h3>
+        <p>Run Check Internet with every check, as often as you like. Includes the Wi-Fi analyser, the device scan, System, reports, the widget and tile, and every tool except iperf3. You can always be the waiting device in a two-device test. Monitor sessions last 30 minutes. A two-device test or speed survey runs for 30 seconds, once every 15 minutes.</p>
       </div>
       <div class="tenet">
         <span class="n">PRO</span>
-        <h3>Everything to prove it</h3>
-        <p>The monitor without a time limit, overnight included; alerts when the connection drops; every router on the path, over time; checks on a schedule; the evidence report for your provider; full two-device tests with call quality, speed and idle-connection tests; the speed survey without a limit; and iperf3 speed tests to any server.</p>
+        <h3>Monitor it and document it</h3>
+        <p>Unlimited monitoring, including overnight. Alerts when your connection drops. Tracking of every router along the route. Scheduled checks. The evidence report for your provider. Full two-device tests with call quality, speed and idle-connection tests. Unlimited speed surveys. iperf3 speed tests to any server.</p>
       </div>
       <div class="tenet">
-        <span class="n">ONE PURCHASE</span>
+        <span class="n">ONE-TIME PURCHASE</span>
         <h3>No subscription</h3>
-        <p>Pro is a one-time purchase in the app, through Google Play. No account with us, nothing renewing, and the free part stays free.</p>
+        <p>Pro is a one-time in-app purchase through Google Play. No account, no recurring charges, and the free features stay free.</p>
       </div>
     </div>
   </div>
@@ -363,23 +362,23 @@
 
 <section id="privacy">
   <div class="wrap">
-    <p class="label">Private by design</p>
-    <h2>It tests your connection. It doesn't report on you.</h2>
+    <p class="label">Privacy</p>
+    <h2>Your data stays on your device</h2>
     <div class="ethos">
       <div class="tenet">
-        <span class="n">01 / NO ACCOUNTS</span>
-        <h3>Nothing to sign up for</h3>
-        <p>No account, no ads, no analytics, no trackers. Extrosy runs no servers and receives nothing from the app.</p>
+        <span class="n">NO ACCOUNT</span>
+        <h3>No sign-up required</h3>
+        <p>No account, no ads, no analytics and no trackers. Extrosy runs no servers and receives nothing from the app.</p>
       </div>
       <div class="tenet">
-        <span class="n">02 / ON YOUR DEVICE</span>
+        <span class="n">ON YOUR DEVICE</span>
         <h3>Results stay with you</h3>
-        <p>Reports, logs and history live in the app's private storage and leave only when you tap Share.</p>
+        <p>Reports, logs and history are kept in the app's private storage and leave it only when you tap Share.</p>
       </div>
       <div class="tenet">
-        <span class="n">03 / NAMED SERVERS</span>
-        <h3>Every server, listed</h3>
-        <p>A network test has to talk to the internet. The <a href="/wirevitals/privacy/">privacy policy</a> lists every test server the app contacts, and what it sends.</p>
+        <span class="n">TEST SERVERS</span>
+        <h3>Every server is listed</h3>
+        <p>Network tests need to contact servers on the internet. The <a href="/wirevitals/privacy/">privacy policy</a> lists every test server the app contacts and what it sends.</p>
       </div>
     </div>
   </div>
