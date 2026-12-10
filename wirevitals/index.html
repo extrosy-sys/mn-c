@@ -6,7 +6,7 @@
 <title>WireVitals: Wi-Fi and internet troubleshooting for Android</title>
 <meta name="description" content="WireVitals runs 27 network checks in about a minute and tells you whether the problem is your Wi-Fi, your router or your provider. Test your NAT type for online gaming (Open, Moderate or Strict), monitor a connection that keeps dropping, and build a report for your provider. Android. No account, no ads.">
 <meta property="og:title" content="WireVitals: find out why your internet is slow">
-<meta property="og:description" content="27 checks in about a minute, with results in plain English. Includes a connection monitor, a two-device test, a Wi-Fi analyser and 22 network tools. No account, no ads, no analytics.">
+<meta property="og:description" content="26 checks in about a minute, with results in plain English. Includes a connection monitor, a two-device test, a Wi-Fi analyser and 23 network tools. No account, no ads, no analytics.">
 <meta property="og:url" content="https://extrosy.com/wirevitals/">
 <meta property="og:image" content="https://extrosy.com/wirevitals/img/two-call.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -166,7 +166,7 @@
     <div>
       <h1>Find out why your internet is slow <span class="hl">in about a minute</span></h1>
       <p class="tagline">
-        WireVitals runs <b>27 checks</b> on your Wi-Fi, router and internet connection, then
+        WireVitals runs <b>26 checks</b> on your Wi-Fi, router and internet connection, then
         tells you in plain English what's wrong and what to do about it. For problems that come
         and go, it can <b>monitor your connection for hours</b>.
       </p>
@@ -190,7 +190,7 @@
         <li><span class="pill pass">PASS</span><div><div class="name">Internet ping</div><div class="sum">0% loss, 14 ms, jitter 1.2 ms</div></div></li>
         <li><span class="pill info">INFO</span><div><div class="name">DNS cross-check</div><div class="sum">Your router answers DNS meant for 8.8.8.8 itself</div></div></li>
         <li><span class="pill pass">PASS</span><div><div class="name">Calls &amp; meetings</div><div class="sum">Teams and Meet media: 50/50 replies, jitter 3 ms</div></div></li>
-        <li><span class="pill warn">WARN</span><div><div class="name">Latency under load</div><div class="sum">+140 ms at 50% of the line; flat at 25%</div></div></li>
+        <li><span class="pill warn">WARN</span><div><div class="name">Download speed</div><div class="sum">+140 ms at 50% of the line; flat at 25%</div></div></li>
         <li><span class="pill pass">PASS</span><div><div class="name">Path MTU</div><div class="sum">1492 bytes, no black hole</div></div></li>
       </ul>
       <figcaption>Example result. The app shows one row for every check.</figcaption>
@@ -232,7 +232,7 @@
     <div class="steps">
       <div class="step">
         <span class="n">STEP 1</span>
-        <h3>Run 27 checks with one tap</h3>
+        <h3>Run 26 checks with one tap</h3>
         <p>Wi-Fi, router, DNS, your route to the internet, NAT, speed, latency under load and more. Results appear live as each check runs.</p>
       </div>
       <div class="step">
@@ -291,7 +291,7 @@
       <div class="feat"><h3>Router and DHCP</h3><p>Packet loss and jitter to your router, your DHCP server and lease, and any extra IPv6 router on the network.</p></div>
       <div class="feat"><h3>Your route to the internet</h3><p>Ping, jitter and packet loss, plus a hop-by-hop traceroute that spots carrier-grade NAT and double NAT. A path MTU test finds the packet-size problems that cause VPNs to stall.</p></div>
       <div class="feat"><h3>DNS</h3><p>Compares your DNS with Google, Cloudflare and Quad9, and detects when your router answers in their place.</p></div>
-      <div class="feat"><h3>Speed and latency</h3><p>Download and upload speeds charted every half second, then latency measured at 25%, 50% and 75% of your top speed. Finds bufferbloat and suggests the SQM setting to fix it.</p></div>
+      <div class="feat"><h3>Speed and latency</h3><p>Download and upload speeds charted every half second, with latency measured while the line is full. The Climb option doubles the speed every second to show where latency starts to rise, and suggests the SQM setting that fixes it.</p></div>
       <div class="feat"><h3>Calls &amp; meetings</h3><p>Tests against the media relays used by Microsoft Teams and Google Meet. Round-trip time, jitter and packet loss are graded against Microsoft's published limits.</p></div>
       <div class="feat"><h3>Gaming</h3><p>NAT type in console terms (Open, Moderate or Strict), a test of whether your router opens ports, latency to AWS game-server regions worldwide, Steam relays and nearby Discord voice regions, lag under load, and whether Xbox Live, PlayStation Network, Nintendo, Steam and Discord are reachable.</p></div>
       <div class="feat"><h3>Security</h3><p>Checks for name-poisoning attacks that steal logins, forged DNS answers, certificates re-signed by something in the middle, HTTPS being removed, and sign-in pages that ask for a password without encryption.</p></div>
@@ -322,14 +322,14 @@
       <div class="mode"><span class="name">MONITOR</span><h3>Track an unreliable connection for hours</h3><p>Pings the internet and watches the extras you choose: your router, a long-lived connection, a call-style UDP keepalive, DNS and Wi-Fi roaming. Includes a live latency chart and an event log you can share. It can also track <b>every router along the route</b> to show where an outage starts. Add notes as you go, get <b>alerts</b> when the connection drops and returns, and turn days of results into an <b>evidence report</b> for your provider. <b>Runs with the screen off.</b></p></div>
       <div class="mode"><span class="name">TWO DEVICES</span><h3>Test the connection between two phones</h3><p>Packet loss in each direction, idle connection timeouts, a speed test that tracks latency as the speed ramps up, and a 20-second call test with a <b>MOS voice score</b> and SIP ALG detection. All shown live.</p></div>
       <div class="mode"><span class="name">WI-FI ANALYSER</span><h3>See every network around you</h3><p>Nearby networks shown on the frequencies they use, a spectrum waterfall, airtime per channel, and a room-by-room speed survey (with a second device) that shows whether a dead spot is caused by weak signal or a crowded channel.</p></div>
-      <div class="mode"><span class="name">DEVICES</span><h3>See what's on your network</h3><p>Lists every device found with its manufacturer, likely type and open ports. Anything not seen on this network before gets a <b>NEW</b> badge.</p></div>
+      <div class="mode"><span class="name">DEVICES</span><h3>See what's on your network</h3><p>Lists every device found with its manufacturer, likely type and open ports. Anything not seen on this network before gets a <b>NEW</b> badge. With Pro, it checks about once an hour and tells you when a new device shows up on your Wi-Fi.</p></div>
       <div class="mode"><span class="name">HISTORY</span><h3>Track trends over time</h3><p>Every full check is saved. Charts and a day-by-day table show which problems keep coming back and whether evenings are slower. You can also schedule a check every few hours.</p></div>
       <div class="mode"><span class="name">SYSTEM</span><h3>Rule out your phone</h3><p>One minute of CPU, memory and network activity, updated every second. A phone with a maxed-out CPU can make calls stutter the same way a bad connection does.</p></div>
     </div>
-    <p class="lede" style="margin-top:2.4rem">Plus <b>22 tools</b> for one-off checks, a page of useful links (outage reports, status pages and other speed tests), and a home-screen widget and quick-settings tile that run a check with one tap:</p>
+    <p class="lede" style="margin-top:2.4rem">Plus <b>23 tools</b> for one-off checks, a page of useful links (outage reports, status pages and other speed tests), and a home-screen widget and quick-settings tile that run a check with one tap:</p>
     <div class="tools">
       <span>Ping</span><span>Traceroute</span><span>Route map</span><span>TCP traceroute</span><span>DNS lookup</span><span>DNS speed</span>
-      <span>Port check</span><span>Full port scan</span><span>Router port openings</span><span>Web request</span><span>TLS certificate</span><span>Whois</span>
+      <span>Port check</span><span>Full port scan</span><span>Router port openings</span><span>Port forwarding test</span><span>Web request</span><span>TLS certificate</span><span>Whois</span>
       <span>IP whois</span><span>Subnet calculator</span><span>Wake-on-LAN</span><span>Path MTU</span><span>Time server</span><span>Network info</span>
       <span>Check from outside</span><span>Signal meter</span><span>Network use by app</span><span>iperf3 speed test</span>
     </div>
@@ -349,7 +349,7 @@
       <div class="tenet">
         <span class="n">PRO</span>
         <h3>Monitor it and document it</h3>
-        <p>Unlimited monitoring, including overnight. Alerts when your connection drops. Tracking of every router along the route. Scheduled checks. The evidence report for your provider. Full two-device tests with call quality, speed and idle-connection tests. Unlimited speed surveys. iperf3 speed tests to any server.</p>
+        <p>Unlimited monitoring, including overnight. Alerts when your connection drops. Alerts when a new device shows up on your Wi-Fi. Tracking of every router along the route. Scheduled checks. The evidence report for your provider. Full two-device tests with call quality, speed and idle-connection tests. Unlimited speed surveys. iperf3 speed tests to any server.</p>
       </div>
       <div class="tenet">
         <span class="n">ONE-TIME PURCHASE</span>
