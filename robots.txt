@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://extrosy.com/sitemap.xml
