@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Why video calls freeze while another device is uploading | Extrosy</title>
+<link rel="canonical" href="https://extrosy.com/tips/video-calls-freeze-during-uploads/">
+<meta name="description" content="A fast connection can still freeze video calls when a backup or large upload is running, because the upload fills the line and delays everything else. A router setting prevents it.">
+<meta property="og:title" content="Why video calls freeze while another device is uploading | Extrosy">
+<meta property="og:description" content="A fast connection can still freeze video calls when a backup or large upload is running, because the upload fills the line and delays everything else. A router setting prevents it.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://extrosy.com/tips/video-calls-freeze-during-uploads/">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Article","headline":"Why video calls freeze while another device is uploading","description":"A fast connection can still freeze video calls when a backup or large upload is running, because the upload fills the line and delays everything else. A router setting prevents it.","datePublished":"2026-12-19","dateModified":"2026-12-19","mainEntityOfPage":"https://extrosy.com/tips/video-calls-freeze-during-uploads/","author":{"@type":"Organization","name":"Extrosy LLC","url":"https://extrosy.com/"},"publisher":{"@type":"Organization","name":"Extrosy LLC","url":"https://extrosy.com/"}}
+</script>
+<style>
+  :root { color-scheme: light dark; }
+  body { font-family: -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif; line-height: 1.6;
+         max-width: 720px; margin: 0 auto; padding: 2rem 1.25rem 4rem; color: #1a1a1a; background: #fff; }
+  @media (prefers-color-scheme: dark) { body { color: #e6e6e6; background: #121212; } a { color: #7bb8ff; }
+         .box { background: rgba(123,184,255,0.10) !important; } li.tip { border-color: #333 !important; } }
+  h1 { font-size: 1.8rem; line-height: 1.25; margin-bottom: 0.25rem; }
+  h2 { font-size: 1.2rem; margin-top: 2rem; }
+  .meta { color: #888; font-size: 0.9rem; margin-bottom: 1.5rem; }
+  .lead { font-size: 1.08rem; }
+  .box { border-left: 3px solid #1f4e79; padding: 0.6rem 1rem; background: rgba(31,78,121,0.07); border-radius: 4px; margin-top: 2rem; }
+  .box p { margin: 0.4rem 0; }
+  .get { display: inline-block; margin-top: 0.3rem; font-weight: 600; }
+  ul.tips { list-style: none; padding: 0; }
+  li.tip { border-bottom: 1px solid #ddd; padding: 1rem 0; }
+  li.tip a { font-size: 1.12rem; font-weight: 600; text-decoration: none; }
+  li.tip p { margin: 0.3rem 0 0; }
+  footer { margin-top: 3rem; font-size: 0.85rem; color: #888; }
+  .back { font-size: 0.9rem; }
+</style>
+</head>
+<body>
+<p class="back"><a href="/tips/">← All tips</a></p>
+
+<h1>Why video calls freeze while another device is uploading</h1>
+<p class="meta">Extrosy · 19 December 2026</p>
+
+<p class="lead">A connection that measures well on a speed test can still freeze a video call as soon as another device starts a photo backup or a large upload. The line has not become slower when this happens. The upload has filled it, and the sound and picture of the call are being held up behind the upload's data.</p>
+
+<h2>Why a full line delays a call</h2>
+<p>A speed test reports how much data the line can move each second. A call depends on a different measure, which is how long each small piece of sound takes to arrive. That time is called latency, and a call needs it to be short and to stay about the same from one moment to the next.</p>
+<p>When a device sends data as fast as the line allows, the data that cannot be sent yet waits in a queue inside the router or modem, and the call's data waits in the same queue. Latency that is normally about 20 milliseconds can rise to several hundred, which is enough to make a call stutter or freeze. Uploads cause this more often than downloads because the upload speed of a home connection is usually much lower, so it takes less to fill it.</p>
+
+<h2>Confirming that this is the cause</h2>
+<p>Measure the latency once while the line is quiet and again while a large upload is running. An increase of up to about 30 milliseconds is normal. An increase of several hundred milliseconds means the queue is the problem.</p>
+
+<h2>What to change</h2>
+<ul>
+  <li>Many routers have a setting called SQM, Smart Queue or QoS. When it is turned on and set to about 90 percent of the speed you measured, the router keeps the queue short and calls stay smooth while uploads run.</li>
+  <li>On a router without that setting, you can limit the upload speed inside the app that is sending, which most backup and cloud storage apps allow, or schedule backups to run overnight.</li>
+  <li>Connecting the device that does the large transfers by cable also helps, because busy Wi-Fi adds delay of its own.</li>
+</ul>
+
+<div class="box">
+<p><strong>What WireVitals shows.</strong> Check Internet measures latency during its download and upload tests as well as before them. Opening the Download speed or Upload speed row shows the latency with the line idle beside the latency at full speed, with a chart of both over time, and the result states whether a full line adds latency on your connection. Running the check again after changing the router setting shows how much the change helped.</p>
+<p><a class="get" href="https://play.google.com/store/apps/details?id=com.extrosy.wirevitals">Get WireVitals on Google Play</a> · <a href="/wirevitals/">What it checks</a></p>
+</div>
+
+<footer>© 2026 Extrosy LLC · <a href="/wirevitals/">WireVitals</a> · <a href="/tips/">All tips</a> · <a href="/wirevitals/privacy/">Privacy</a> · <a href="/">extrosy.com</a></footer>
+
+</body>
+</html>
