@@ -124,6 +124,9 @@
     border: 1px solid var(--line); padding: 0.3rem 0.6rem; white-space: nowrap;
   }
   .status.live { color: var(--accent); border-color: var(--accent); }
+  /* Google's badge file has clear space built in; the negative margin lines the artwork up with the text. */
+  .play { display: inline-block; margin: -9px -10px; flex: none; }
+  .play img { display: block; height: 60px; width: auto; }
   .app .platform { font-family: var(--mono); font-size: 0.72rem; color: var(--dim); letter-spacing: 0.08em; margin-top: 0.15rem; }
   .app p.desc { font-size: 0.95rem; color: var(--dim); margin-top: 0.8rem; }
   .app p.desc b { color: var(--ink); font-weight: 600; }
@@ -177,9 +180,9 @@
 <section id="apps">
   <div class="wrap">
     <p class="label">Our apps</p>
-    <h2>Available, coming soon and in development</h2>
+    <h2>Available now and in development</h2>
     <p class="lede">
-      SilkShutter is on Google Play now, and WireVitals is coming soon. PyroSim is a
+      SilkShutter and WireVitals are on Google Play now. PyroSim is a
       working app in active development. Apps with a product page have a <b>View</b> button.
     </p>
 
@@ -189,7 +192,7 @@
           <div style="display:flex; flex-direction:column; min-width:0;">
             <div class="top">
               <h3><a href="/silkshutter/">SilkShutter</a></h3>
-              <a class="status live" href="https://play.google.com/store/apps/details?id=com.extrosy.silkshutter">Get it on Google Play</a>
+              <a class="play" href="https://play.google.com/store/apps/details?id=com.extrosy.silkshutter"><img src="/img/google-play-badge.png" alt="Get it on Google Play" width="155" height="60"></a>
             </div>
             <p class="platform">ANDROID</p>
             <p class="desc">
@@ -214,7 +217,7 @@
           <div style="display:flex; flex-direction:column; min-width:0;">
             <div class="top">
               <h3><a href="/wirevitals/">WireVitals</a></h3>
-              <span class="status live">Coming soon to Google Play</span>
+              <a class="play" href="https://play.google.com/store/apps/details?id=com.extrosy.wirevitals"><img src="/img/google-play-badge.png" alt="Get it on Google Play" width="155" height="60"></a>
             </div>
             <p class="platform">ANDROID</p>
             <p class="desc">
@@ -278,6 +281,7 @@
   <div class="wrap">
     <span>© 2026 Extrosy · <a href="mailto:extrosy@gmail.com">extrosy@gmail.com</a></span>
     <span>Privacy: <a href="/privacy/">Extrosy and your rights</a> · <a href="/silkshutter/privacy/">SilkShutter</a> · <a href="/wirevitals/privacy/">WireVitals</a></span>
+    <span>Google Play and the Google Play logo are trademarks of Google LLC.</span>
   </div>
 </footer>
 
