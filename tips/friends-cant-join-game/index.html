@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Friends can&#x27;t join your game? Check your NAT type | Extrosy</title>
+<link rel="canonical" href="https://extrosy.com/tips/friends-cant-join-game/">
+<meta name="description" content="Why a Strict or Moderate NAT keeps friends out of your lobby, how to find out which you have, and how to fix it.">
+<meta property="og:title" content="Friends can&#x27;t join your game? Check your NAT type | Extrosy">
+<meta property="og:description" content="Why a Strict or Moderate NAT keeps friends out of your lobby, how to find out which you have, and how to fix it.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://extrosy.com/tips/friends-cant-join-game/">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Article","headline":"Friends can't join your game? Check your NAT type","description":"Why a Strict or Moderate NAT keeps friends out of your lobby, how to find out which you have, and how to fix it.","datePublished":"2026-12-19","dateModified":"2026-12-19","mainEntityOfPage":"https://extrosy.com/tips/friends-cant-join-game/","author":{"@type":"Organization","name":"Extrosy LLC","url":"https://extrosy.com/"},"publisher":{"@type":"Organization","name":"Extrosy LLC","url":"https://extrosy.com/"}}
+</script>
+<style>
+  :root { color-scheme: light dark; }
+  body { font-family: -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif; line-height: 1.6;
+         max-width: 720px; margin: 0 auto; padding: 2rem 1.25rem 4rem; color: #1a1a1a; background: #fff; }
+  @media (prefers-color-scheme: dark) { body { color: #e6e6e6; background: #121212; } a { color: #7bb8ff; }
+         .box { background: rgba(123,184,255,0.10) !important; } li.tip { border-color: #333 !important; } }
+  h1 { font-size: 1.8rem; line-height: 1.25; margin-bottom: 0.25rem; }
+  h2 { font-size: 1.2rem; margin-top: 2rem; }
+  .meta { color: #888; font-size: 0.9rem; margin-bottom: 1.5rem; }
+  .lead { font-size: 1.08rem; }
+  .box { border-left: 3px solid #1f4e79; padding: 0.6rem 1rem; background: rgba(31,78,121,0.07); border-radius: 4px; margin-top: 2rem; }
+  .box p { margin: 0.4rem 0; }
+  .get { display: inline-block; margin-top: 0.3rem; font-weight: 600; }
+  ul.tips { list-style: none; padding: 0; }
+  li.tip { border-bottom: 1px solid #ddd; padding: 1rem 0; }
+  li.tip a { font-size: 1.12rem; font-weight: 600; text-decoration: none; }
+  li.tip p { margin: 0.3rem 0 0; }
+  footer { margin-top: 3rem; font-size: 0.85rem; color: #888; }
+  .back { font-size: 0.9rem; }
+</style>
+</head>
+<body>
+<p class="back"><a href="/tips/">← All tips</a></p>
+
+<h1>Friends can&#x27;t join your game? Check your NAT type</h1>
+<p class="meta">Extrosy · 19 December 2026</p>
+
+<p class="lead">You can play online, but friends can't join your lobby, or party chat keeps failing. The usual cause is the way your router handles incoming connections. Consoles call it your NAT type.</p>
+
+<h2>What NAT type means</h2>
+<p>Your router shares one public internet address among every device in the house. That works well for connections you start. It works less well when another player's console needs to connect to yours.</p>
+<ul>
+  <li><strong>Open</strong> (PlayStation calls it Type 1 or Type 2): other players can reach you.</li>
+  <li><strong>Moderate</strong>: most matches work, but some players can't connect to you, and you may not be able to host.</li>
+  <li><strong>Strict</strong> (Type 3): you can only play with people whose NAT is Open, and voice chat often fails.</li>
+</ul>
+
+<h2>The three usual causes</h2>
+<p><strong>UPnP is off.</strong> UPnP lets a game ask the router to open the port it needs. Many routers ship with it off. Turning it on in the router's settings moves most homes from Moderate to Open.</p>
+<p><strong>Two routers in a row.</strong> If your own router is plugged into the provider's modem-router, a connection has to pass both. Put the provider's box in bridge or passthrough mode, or plug the console into the first box.</p>
+<p><strong>Your provider shares your address.</strong> Some providers, and every mobile network, put many customers behind one public address. No router setting fixes that. You can ask the provider for a public address of your own; some charge for it.</p>
+
+<h2>Check that a fix worked</h2>
+<p>Restart the console's own network test after each change. Change one thing at a time, so you know which one helped.</p>
+
+<div class="box">
+<p><strong>How WireVitals helps.</strong> Run Check Internet on the same Wi-Fi as the console. The Gaming readiness row gives your NAT type in the words consoles use and says which of the three causes applies. Router port openings lists every port your router has opened through UPnP and which device asked. The Port forwarding test proves from the internet that a port you forwarded really reaches your device. That test uses public test points, so its result is on a public record; the app asks before it runs.</p>
+<p>The app's NAT test is its own. Your console's test has the final word.</p>
+<p><a class="get" href="https://play.google.com/store/apps/details?id=com.extrosy.wirevitals">Get WireVitals on Google Play</a> · <a href="/wirevitals/">What it checks</a></p>
+</div>
+
+<footer>© 2026 Extrosy LLC · <a href="/wirevitals/">WireVitals</a> · <a href="/tips/">All tips</a> · <a href="/wirevitals/privacy/">Privacy</a> · <a href="/">extrosy.com</a></footer>
+
+</body>
+</html>
