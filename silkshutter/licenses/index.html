@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SilkShutter open-source notices</title>
+<link rel="canonical" href="https://extrosy.com/silkshutter/licenses/">
+<meta name="description" content="The open-source software used in SilkShutter for Android, with its licences.">
+<style>
+  :root { color-scheme: light dark; }
+  body { font-family: -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif; line-height: 1.6; max-width: 760px; margin: 0 auto; padding: 2rem 1.25rem 4rem; color: #1a1a1a; background: #fff; }
+  @media (prefers-color-scheme: dark) { body { color: #e6e6e6; background: #121212; } a { color: #7bb8ff; } pre { background: #1c1c1c !important; } }
+  h1 { font-size: 1.7rem; margin-bottom: 0.25rem; } h2 { font-size: 1.15rem; margin-top: 2rem; }
+  .meta { color: #888; font-size: 0.9rem; margin-bottom: 1.5rem; } li { margin-bottom: 0.4rem; overflow-wrap: anywhere; }
+  pre { white-space: pre-wrap; font-size: 0.78rem; background: #f4f5f7; padding: 0.8rem; border-radius: 4px; overflow-wrap: anywhere; }
+  footer { margin-top: 3rem; font-size: 0.85rem; color: #888; } .back { font-size: 0.9rem; }
+</style>
+</head>
+<body>
+
+<p class="back"><a href="/silkshutter/">← SilkShutter</a></p>
+
+<h1>SilkShutter open-source notices</h1>
+<p class="meta">Published by Extrosy · Last updated: 22 December 2026</p>
+
+<p>
+  SilkShutter is built with open-source software. Each component below is licensed to you under its own
+  licence, not under the SilkShutter <a href="https://extrosy.com/silkshutter/terms/">terms of use</a>. Thank you to
+  everyone who makes them.
+</p>
+
+<h2>Software (Apache License 2.0)</h2>
+<ul>
+  <li><strong>CameraX</strong> (androidx.camera), the camera library: camera-camera2 1.4.2, camera-core 1.4.2, camera-lifecycle 1.4.2, camera-video 1.4.2, camera-view 1.4.2. Copyright The Android Open Source Project.</li>
+  <li><strong>AndroidX</strong>: activity 1.9.0, activity-ktx 1.9.0, annotation 1.6.0, annotation-experimental 1.4.1, annotation-jvm 1.6.0, appcompat 1.1.0, appcompat-resources 1.1.0, arch-core-common 2.2.0, arch-core-runtime 2.2.0, collection 1.1.0, collection-ktx 1.1.0, concurrent-futures 1.1.0, concurrent-futures-ktx 1.1.0, core 1.13.1, core-ktx 1.13.1, cursoradapter 1.0.0, customview 1.0.0, drawerlayout 1.0.0, exifinterface 1.3.7, fragment 1.8.5, fragment-ktx 1.8.5, interpolator 1.0.0, lifecycle-common 2.6.2, lifecycle-livedata 2.6.2, lifecycle-livedata-core 2.6.2, lifecycle-livedata-core-ktx 2.6.2, lifecycle-runtime 2.6.2, lifecycle-runtime-ktx 2.6.2, lifecycle-viewmodel 2.6.2, lifecycle-viewmodel-ktx 2.6.2, lifecycle-viewmodel-savedstate 2.6.2, loader 1.0.0, profileinstaller 1.3.1, savedstate 1.2.1, savedstate-ktx 1.2.1, startup-runtime 1.1.1, tracing 1.2.0, tracing-ktx 1.2.0, vectordrawable 1.1.0, vectordrawable-animated 1.1.0, versionedparcelable 1.1.1, viewpager 1.0.0. Copyright The Android Open Source Project.</li>
+  <li><strong>Kotlin standard library</strong> and <strong>kotlinx.coroutines</strong>: kotlin-stdlib 1.9.24, kotlin-stdlib-common 1.9.24, kotlin-stdlib-jdk7 1.8.20, kotlin-stdlib-jdk8 1.8.20, kotlinx-coroutines-android 1.7.3, kotlinx-coroutines-core 1.7.3, kotlinx-coroutines-core-jvm 1.7.3. Copyright JetBrains s.r.o. and Kotlin Programming Language contributors.</li>
+  <li><strong>JetBrains Java Annotations</strong>: annotations 23.0.0. Copyright JetBrains s.r.o.</li>
+  <li><strong>Guava ListenableFuture</strong> and <strong>AutoValue annotations</strong>: auto-value-annotations 1.6.3, listenablefuture 1.0. Copyright Google LLC.</li>
+  <li><strong>Android DataTransport</strong> and <strong>Firebase encoders</strong>, which the Google Play Billing Library uses to report its own diagnostics to Google: transport-api 3.0.0, transport-backend-cct 3.1.8, transport-runtime 3.1.8, firebase-encoders 17.0.0, firebase-encoders-json 18.0.0, firebase-encoders-proto 16.0.0. Copyright Google LLC.</li>
+  <li><strong>javax.inject</strong> (JSR-330 dependency-injection annotations): javax.inject 1. Copyright the JSR-330 Expert Group.</li>
+</ul>
+<p>
+  These components are distributed under the Apache License, Version 2.0, on an "as is" basis, without warranties or
+  conditions of any kind. Full text: <a href="/silkshutter/licenses/apache-2.0.txt">Apache License 2.0</a> (also at <a href="https://www.apache.org/licenses/LICENSE-2.0">apache.org</a>).
+</p>
+
+<h2>Google Play components (Android Software Development Kit License)</h2>
+<ul>
+  <li><strong>Google Play Billing Library</strong> (billing 8.3.0): how the app offers the 4K and 8K upgrade and checks whether you own it. Payment itself is handled by Google Play.</li>
+  <li><strong>Google Play services</strong> (play-services-base 18.5.0, play-services-basement 18.9.0, play-services-location 19.0.0, play-services-places-placereport 17.0.0, play-services-tasks 18.2.0): required by the billing library.</li>
+</ul>
+<p>
+  These are Google's own components, licensed under the
+  <a href="https://developer.android.com/studio/terms">Android Software Development Kit License Agreement</a>, not
+  under an open-source licence.
+</p>
+
+<h2>Google Play components (Play Core Software Development Kit Terms of Service)</h2>
+<ul>
+  <li><strong>Google Play In-App Review Library</strong> (review 2.0.2): lets the app ask Google Play to show its rating card. What you write there goes to Google Play; the app never receives it.</li>
+  <li><strong>Play Core common</strong> (core-common 2.0.4): required by the review library.</li>
+</ul>
+<p>
+  These are Google's own components, licensed under the
+  <a href="https://developer.android.com/guide/playcore/license">Play Core Software Development Kit Terms of Service</a>,
+  not under an open-source licence.
+</p>
+
+<footer>© 2026 Extrosy. · <a href="/silkshutter/terms/">Terms of use</a> · <a href="/silkshutter/privacy/">Privacy policy</a></footer>
+
+</body>
+</html>
