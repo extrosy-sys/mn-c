@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Burstwright: design your own fireworks shows on Android</title>
+<meta name="description" content="Build fireworks star by star and set them off in shows timed to your music. A free fireworks simulator for Android with no ads and no account. Coming to Google Play.">
+<link rel="canonical" href="https://extrosy.com/burstwright/">
+<link rel="icon" href="/burstwright/img/icon.webp" type="image/webp">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Extrosy">
+<meta property="og:title" content="Burstwright: design your own fireworks shows">
+<meta property="og:description" content="Build fireworks star by star and set them off in shows timed to your music. Coming to Google Play.">
+<meta property="og:image" content="https://extrosy.com/burstwright/img/share.jpg">
+<meta property="og:image:width" content="1024">
+<meta property="og:image:height" content="500">
+<meta property="og:image:alt" content="Two large bursts and laser beams over a city at night, beside the words: Build a firework. Put on a show.">
+<meta property="og:url" content="https://extrosy.com/burstwright/">
+<meta name="twitter:card" content="summary_large_image">
+<!-- Add "installUrl" and "offers" once the app is on Google Play. -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "@id": "https://extrosy.com/burstwright/#app",
+  "name": "Burstwright",
+  "description": "Build fireworks star by star and set them off in shows timed to your music.",
+  "url": "https://extrosy.com/burstwright/",
+  "image": "https://extrosy.com/burstwright/img/share.jpg",
+  "applicationCategory": "EntertainmentApplication",
+  "operatingSystem": "Android 7 or later",
+  "author": { "@type": "Organization", "@id": "https://extrosy.com/#org", "name": "Extrosy LLC", "url": "https://extrosy.com/" },
+  "publisher": { "@id": "https://extrosy.com/#org" }
+}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0b0d10;
+    --panel: #12151a;
+    --line: #232830;
+    --ink: #e8ebee;
+    --dim: #9aa3ad;
+    --accent: #ffc861;           /* the gold of the app's icon */
+    --mono: "IBM Plex Mono", ui-monospace, Consolas, monospace;
+  }
+  * { box-sizing: border-box; margin: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg); color: var(--ink);
+    font-family: "Archivo", system-ui, sans-serif;
+    font-stretch: 100%;
+    line-height: 1.6;
+  }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  img { max-width: 100%; height: auto; display: block; }
+
+  .wrap { max-width: 1060px; margin: 0 auto; padding: 0 1.4rem; }
+
+  .label {
+    font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.22em;
+    text-transform: uppercase; color: var(--accent);
+  }
+
+  /* ---------- hero ---------- */
+  header.wrap { padding-top: 4.5rem; padding-bottom: 3.5rem; }   /* .wrap's own padding would override a plain header rule */
+  .hero {
+    display: grid; grid-template-columns: 1.15fr 0.85fr;
+    gap: 3rem; align-items: center;
+  }
+  .brand {
+    font-family: var(--mono); font-size: 0.8rem; letter-spacing: 0.3em;
+    text-transform: uppercase; color: var(--dim); margin-bottom: 2.2rem;
+  }
+  .brand b { color: var(--ink); font-weight: 500; }
+  h1 {
+    font-size: clamp(2.6rem, 6vw, 4.4rem);
+    font-stretch: 62%; font-weight: 900;
+    line-height: 1.02; letter-spacing: -0.01em;
+    text-wrap: balance;
+  }
+  h1 .hl { color: var(--accent); }
+  .tagline { margin-top: 1.3rem; font-size: 1.15rem; color: var(--dim); max-width: 34rem; }
+  .tagline b { color: var(--ink); font-weight: 600; }
+  .cta { margin-top: 2.2rem; display: flex; gap: 1rem; align-items: center; flex-wrap: wrap; }
+  .badge {
+    font-family: var(--mono); font-size: 0.78rem; letter-spacing: 0.08em;
+    border: 1px solid var(--accent); color: var(--accent);
+    padding: 0.65rem 1.1rem;
+  }
+  .cta .sub { font-family: var(--mono); font-size: 0.78rem; color: var(--dim); }
+
+  .phone {
+    justify-self: center;
+    border: 1px solid var(--line); background: var(--panel);
+    padding: 10px; max-width: 330px;
+  }
+  .phone img { width: 100%; }
+  .phone video { display: block; width: 100%; height: auto; aspect-ratio: 9 / 16; background: #000; cursor: pointer; }
+  .phone figcaption {
+    font-family: var(--mono); font-size: 0.68rem; color: var(--dim);
+    padding-top: 9px; letter-spacing: 0.06em;
+  }
+  .phone figcaption b { color: var(--accent); font-weight: 500; }
+
+  /* ---------- sections ---------- */
+  section { border-top: 1px solid var(--line); padding: 4rem 0; }
+  h2 {
+    font-stretch: 70%; font-weight: 800; font-size: 1.9rem;
+    margin: 0.6rem 0 0.8rem; letter-spacing: -0.01em; text-wrap: balance;
+  }
+  .lede { color: var(--dim); max-width: 44rem; }
+  .lede b { color: var(--ink); font-weight: 600; }
+
+  /* features */
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.6rem 2.4rem; margin-top: 2.4rem; }
+  .feat h3 { font-size: 1rem; font-weight: 700; }
+  .feat h3::before { content: "▸ "; color: var(--accent); }
+  .feat p { font-size: 0.92rem; color: var(--dim); margin-top: 0.3rem; }
+
+  footer { border-top: 1px solid var(--line); padding: 2.5rem 0 3.5rem; font-size: 0.85rem; color: var(--dim); }
+  footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1rem; }
+
+
+  /* ---------- pictures ---------- */
+  .places { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-top: 2.4rem; }
+  .places figure { position: relative; border: 1px solid var(--line); overflow: hidden; aspect-ratio: 9 / 10; }
+  .places figure.big { grid-column: span 2; aspect-ratio: auto; }
+  .places img { width: 100%; height: 100%; object-fit: cover; }
+  .places .big img { position: absolute; inset: 0; }   /* the wide picture takes its height from its neighbor */
+  .places figcaption {
+    position: absolute; left: 10px; bottom: 10px; padding: 0.25rem 0.6rem; background: rgba(11, 13, 16, 0.78);
+    font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.06em; color: var(--ink);
+  }
+
+  .shots { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.2rem; margin-top: 2.4rem; }
+  .shots img { width: 100%; height: auto; border: 1px solid var(--line); border-radius: 12px; }
+  .shots figcaption { font-size: 0.88rem; color: var(--dim); padding-top: 0.7rem; line-height: 1.5; }
+  .shots figcaption b { display: block; color: var(--ink); font-weight: 700; }
+
+  .know { list-style: none; padding: 0; margin-top: 1.4rem; max-width: 44rem; }
+  .know li { color: var(--dim); font-size: 0.95rem; padding: 0.35rem 0 0.35rem 1.1rem; position: relative; }
+  .know li::before { content: "\00b7"; color: var(--accent); position: absolute; left: 0.2rem; font-weight: 700; }
+
+  @media (max-width: 860px) {
+    .hero { grid-template-columns: 1fr; }
+    .phone { justify-self: start; }
+    .shots { grid-template-columns: repeat(2, 1fr); }
+    .places { grid-template-columns: repeat(2, 1fr); }
+    .places figure.big { aspect-ratio: 16 / 10; }
+  }
+</style>
+</head>
+<body>
+
+<header class="wrap">
+  <p class="brand"><b>Burstwright</b> · by <a href="/">Extrosy</a></p>
+  <div class="hero">
+    <div>
+      <h1>Build a firework.<br><span class="hl">Put on a show.</span></h1>
+      <p class="tagline">
+        Tap a button and a shell climbs over the water, bursts, and lights up the city. Then design your own,
+        star by star, and <b>time a whole show to a song on your phone</b>.
+      </p>
+      <div class="cta">
+        <span class="badge">Coming to Google Play</span>
+        <span class="sub">Free · Android 7 or later · works offline</span>
+      </div>
+    </div>
+    <figure class="phone">
+      <img src="img/finale.webp" alt="A finale over City Harbor: gold and white bursts above crossing beams of light" width="720" height="1280">
+      <figcaption><b>City Harbor, during a finale.</b> The app shows bright, flashing lights.</figcaption>
+    </figure>
+  </div>
+</header>
+
+<section id="places">
+  <div class="wrap">
+    <p class="label">Places</p>
+    <h2>Eight places to launch from</h2>
+    <p class="lede">
+      Fire over a city harbor, a mountain lake or a snowy village. You can also pick Desert Mesa, Beach Cove, Concert Bay,
+      New York or San Francisco. Change the weather and the wind, and watch the smoke drift.
+    </p>
+    <div class="places">
+      <figure class="big"><img src="img/city-harbor-wide.webp" alt="Large gold and white bursts with laser beams over a city skyline" loading="lazy" width="1480" height="820"><figcaption>City Harbor</figcaption></figure>
+      <figure><img src="img/mountain-lake.webp" alt="Bursts and crossing laser beams over a lake below dark mountains" loading="lazy" width="720" height="800"><figcaption>Mountain Lake</figcaption></figure>
+      <figure><img src="img/snowy-village.webp" alt="One gold burst over a snowy mountain and a row of cabins" loading="lazy" width="720" height="800"><figcaption>Snowy Village</figcaption></figure>
+      <figure><img src="img/beach-cove.webp" alt="White and green bursts reflected in a calm cove" loading="lazy" width="720" height="800"><figcaption>Beach Cove</figcaption></figure>
+      <figure><img src="img/san-francisco.webp" alt="Gold and purple bursts above a red suspension bridge" loading="lazy" width="720" height="800"><figcaption>San Francisco</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section id="screens">
+  <div class="wrap">
+    <p class="label">Screenshots</p>
+    <h2>From one tap to a full show</h2>
+    <div class="shots">
+      <figure><img src="img/plane.webp" alt="A stunt plane curving over the skyline with sparks streaming from its wings" loading="lazy" width="720" height="1280"><figcaption><b>Stunt plane</b>Pick one of six flights, then add lasers, fireballs or a wall of fire.</figcaption></figure>
+      <figure><img src="img/builder.webp" alt="The builder with a red heart-shaped burst above sliders for its stars" loading="lazy" width="720" height="1280"><figcaption><b>Builder</b>Start from one of 12 designs. This heart has sliders for how many stars it has and how big they are.</figcaption></figure>
+      <figure><img src="img/editor.webp" alt="The show editor with colored blocks on a timeline over the fireworks" loading="lazy" width="720" height="1280"><figcaption><b>Show editor</b>Add a song and tap Beats to build a show to its rhythm. Each block is one launch, and you can drag it.</figcaption></figure>
+      <figure><img src="img/photo.webp" alt="A long-exposure photo of two bursts over a bridge, ready to save" loading="lazy" width="720" height="1280"><figcaption><b>Long exposure</b>Keep every trail in one photo, with exposures up to 10 seconds.</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section id="features">
+  <div class="wrap">
+    <p class="label">Features</p>
+    <h2>Also in the app</h2>
+    <div class="grid">
+      <div class="feat"><h3>19 fireworks ready to launch</h3><p>Peonies, willows, crossettes, palms and more, if you'd rather watch than build.</p></div>
+      <div class="feat"><h3>Sound that takes its time</h3><p>You hear each bang after the flash, as you do outdoors. You can turn the delay off.</p></div>
+      <div class="feat"><h3>Record a show live</h3><p>Press record and launch by hand. Every launch lands on the timeline, ready to edit.</p></div>
+      <div class="feat"><h3>Share a show</h3><p>Save your shows and send one to a friend who has the app.</p></div>
+      <div class="feat"><h3>A camera that moves for you</h3><p>The cinematic camera picks the angles while you watch.</p></div>
+      <div class="feat"><h3>No account, ads or tracking</h3><p>Burstwright doesn't have permission to use the internet. It asks only for access to your music, when you use a song or a sound file.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="know">
+  <div class="wrap">
+    <p class="label">Good to know</p>
+    <h2>Before you install</h2>
+    <ul class="know">
+      <li>The app shows bright, flashing lights. Please take care if flashing lights affect you.</li>
+      <li>Big shows work a phone hard. If yours gets warm, choose Battery saver and 30 frames per second in the settings.</li>
+      <li>You need Android 7 or later and OpenGL ES 3.0.</li>
+      <li>Burstwright is a simulation. It doesn't teach you to make or fire real fireworks.</li>
+    </ul>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Extrosy · <a href="mailto:extrosy@gmail.com">extrosy@gmail.com</a></span>
+    <span><a href="/burstwright/privacy/">Privacy policy</a> · <a href="/">extrosy.com</a></span>
+    <span>Google Play is a trademark of Google LLC.</span>
+  </div>
+</footer>
+
+</body>
+</html>
