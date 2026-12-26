@@ -4,20 +4,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Burstwright: design your own fireworks shows on Android</title>
-<meta name="description" content="Build fireworks star by star and set them off in shows timed to your music. A free fireworks simulator for Android with no ads and no account. Coming to Google Play.">
+<meta name="description" content="Build fireworks star by star and set them off in shows timed to your music. A free fireworks simulator for Android with no ads and no account.">
 <link rel="canonical" href="https://extrosy.com/burstwright/">
 <link rel="icon" href="/burstwright/img/icon.webp" type="image/webp">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Extrosy">
 <meta property="og:title" content="Burstwright: design your own fireworks shows">
-<meta property="og:description" content="Build fireworks star by star and set them off in shows timed to your music. Coming to Google Play.">
+<meta property="og:description" content="Build fireworks star by star and set them off in shows timed to your music. Free on Google Play.">
 <meta property="og:image" content="https://extrosy.com/burstwright/img/share.jpg">
 <meta property="og:image:width" content="1024">
 <meta property="og:image:height" content="500">
 <meta property="og:image:alt" content="Two large bursts and laser beams over a city at night, beside the words: Build a firework. Put on a show.">
 <meta property="og:url" content="https://extrosy.com/burstwright/">
 <meta name="twitter:card" content="summary_large_image">
-<!-- Add "installUrl" and "offers" once the app is on Google Play. -->
+<!-- No "aggregateRating" yet: add it only once the numbers are real. -->
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -29,6 +29,8 @@
   "image": "https://extrosy.com/burstwright/img/share.jpg",
   "applicationCategory": "EntertainmentApplication",
   "operatingSystem": "Android 7 or later",
+  "installUrl": "https://play.google.com/store/apps/details?id=com.extrosy.burstwright",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
   "author": { "@type": "Organization", "@id": "https://extrosy.com/#org", "name": "Extrosy LLC", "url": "https://extrosy.com/" },
   "publisher": { "@id": "https://extrosy.com/#org" }
 }
@@ -98,11 +100,8 @@
   .tagline { margin-top: 1.3rem; font-size: 1.15rem; color: var(--dim); max-width: 34rem; }
   .tagline b { color: var(--ink); font-weight: 600; }
   .cta { margin-top: 2.2rem; display: flex; gap: 1rem; align-items: center; flex-wrap: wrap; }
-  .badge {
-    font-family: var(--mono); font-size: 0.78rem; letter-spacing: 0.08em;
-    border: 1px solid var(--accent); color: var(--accent);
-    padding: 0.65rem 1.1rem;
-  }
+  .play { display: inline-block; margin: -11px -12px; flex: none; }
+  .play img { display: block; height: 70px; width: auto; }
   .cta .sub { font-family: var(--mono); font-size: 0.78rem; color: var(--dim); }
 
   .phone {
@@ -205,7 +204,7 @@
         star by star, and <b>time a whole show to a song on your phone</b>.
       </p>
       <div class="cta">
-        <span class="badge">Coming to Google Play</span>
+        <a class="play" href="https://play.google.com/store/apps/details?id=com.extrosy.burstwright"><img src="/img/google-play-badge.png" alt="Get it on Google Play" width="181" height="70"></a>
         <span class="sub">Free · Android 7 or later · works offline</span>
       </div>
     </div>
@@ -359,7 +358,7 @@
   <div class="wrap">
     <span>© 2026 Extrosy · <a href="mailto:extrosy@gmail.com">extrosy@gmail.com</a></span>
     <span><a href="/burstwright/privacy/">Privacy policy</a> · <a href="/">extrosy.com</a></span>
-    <span>Google Play is a trademark of Google LLC.</span>
+    <span>Google Play and the Google Play logo are trademarks of Google LLC.</span>
   </div>
 </footer>
 
