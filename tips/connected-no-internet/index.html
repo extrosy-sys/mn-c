@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to fix Wi-Fi that says &quot;Connected, no internet&quot; | Extrosy</title>
+<link rel="canonical" href="https://extrosy.com/tips/connected-no-internet/">
+<meta name="description" content="The message means the Wi-Fi link is up but something beyond it is not working. This explains how to tell whether the router, the name lookup or the provider is at fault, and what to change for each.">
+<meta property="og:title" content="How to fix Wi-Fi that says &quot;Connected, no internet&quot; | Extrosy">
+<meta property="og:description" content="The message means the Wi-Fi link is up but something beyond it is not working. This explains how to tell whether the router, the name lookup or the provider is at fault, and what to change for each.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://extrosy.com/tips/connected-no-internet/">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Article","headline":"How to fix Wi-Fi that says \"Connected, no internet\"","description":"The message means the Wi-Fi link is up but something beyond it is not working. This explains how to tell whether the router, the name lookup or the provider is at fault, and what to change for each.","datePublished":"2026-12-29","dateModified":"2026-12-29","mainEntityOfPage":"https://extrosy.com/tips/connected-no-internet/","author":{"@type":"Organization","name":"Extrosy LLC","url":"https://extrosy.com/"},"publisher":{"@type":"Organization","name":"Extrosy LLC","url":"https://extrosy.com/"}}
+</script>
+<style>
+  :root { color-scheme: light dark; }
+  body { font-family: -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif; line-height: 1.6;
+         max-width: 720px; margin: 0 auto; padding: 2rem 1.25rem 4rem; color: #1a1a1a; background: #fff; }
+  @media (prefers-color-scheme: dark) { body { color: #e6e6e6; background: #121212; } a { color: #7bb8ff; }
+         .box { background: rgba(123,184,255,0.10) !important; } li.tip { border-color: #333 !important; } }
+  h1 { font-size: 1.8rem; line-height: 1.25; margin-bottom: 0.25rem; }
+  h2 { font-size: 1.2rem; margin-top: 2rem; }
+  .meta { color: #888; font-size: 0.9rem; margin-bottom: 1.5rem; }
+  .lead { font-size: 1.08rem; }
+  .box { border-left: 3px solid #1f4e79; padding: 0.6rem 1rem; background: rgba(31,78,121,0.07); border-radius: 4px; margin-top: 2rem; }
+  .box p { margin: 0.4rem 0; }
+  .get { display: inline-block; margin-top: 0.3rem; font-weight: 600; }
+  ul.tips { list-style: none; padding: 0; }
+  li.tip { border-bottom: 1px solid #ddd; padding: 1rem 0; }
+  li.tip a { font-size: 1.12rem; font-weight: 600; text-decoration: none; }
+  li.tip p { margin: 0.3rem 0 0; }
+  footer { margin-top: 3rem; font-size: 0.85rem; color: #888; }
+  .back { font-size: 0.9rem; }
+</style>
+</head>
+<body>
+<p class="back"><a href="/tips/">← All tips</a></p>
+
+<h1>How to fix Wi-Fi that says &quot;Connected, no internet&quot;</h1>
+<p class="meta">Extrosy · 29 December 2026</p>
+
+<p class="lead">When a phone shows "Connected, no internet", it has joined the Wi-Fi network, but the test connection it makes to the internet has failed. The fault is somewhere between the router and the wider internet, and testing each step in order will show where.</p>
+
+<h2>What has to work after Wi-Fi connects</h2>
+<p>Your device first has to reach the router. The router then has to reach your provider, and the provider has to reach the rest of the internet. Your device also needs DNS, the service that turns a name such as example.com into the numeric address computers use. When DNS fails, almost every site and app stops working even though the line itself is fine.</p>
+<p>Hotels, cafes and other public networks add one more step, because they often block everything until you accept their terms on a sign-in page.</p>
+
+<h2>Finding the step that fails</h2>
+<p>Check whether a second device on the same Wi-Fi has the same trouble. If the second device works, the fault is in the first one, and you can go straight to the advice for a single device below. On a phone, turn mobile data off while you test, because the phone may be using it in place of the Wi-Fi.</p>
+<p>If every device is affected, use a computer on the same network:</p>
+<ul>
+  <li>Open the router's settings page, using the address printed on its label. If the page does not load, the trouble is in the router or the link to it.</li>
+  <li>If the page loads, open a command window and type <code>ping 8.8.8.8</code>, which contacts one of Google's public servers by number. If replies come back but websites do not open, DNS is the likely cause.</li>
+  <li>If there are no replies, the router has probably lost its connection to the provider. The status page in the router's settings usually shows whether it has an internet connection.</li>
+</ul>
+
+<h2>What to change</h2>
+<ul>
+  <li>For a single device, forget the Wi-Fi network and join it again. On Android, also look for Private DNS in the network settings and set it to Automatic, because a private DNS server that cannot be reached causes this same message.</li>
+  <li>For a router that does not answer, unplug it for 30 seconds, plug it back in and give it a few minutes to start.</li>
+  <li>For DNS, restart the router first. If the fault returns, enter a public DNS server, such as 8.8.8.8 or 1.1.1.1, in the router's internet settings.</li>
+  <li>For a lost provider connection, check the cable between the modem and the wall, then restart the modem and, once it is running, the router. If that does not help, use mobile data to look for an outage notice from the provider before you call.</li>
+  <li>On a public network, open a browser and go to any site, which normally brings up the sign-in page.</li>
+</ul>
+
+<div class="box">
+<p><strong>What WireVitals shows.</strong> Check Internet tests these steps separately and gives each its own row. Gateway ping shows whether you can reach your own router, and Internet ping shows whether servers beyond it answer. DNS (system resolver) times lookups of well-known names, and DNS cross-check compares your network's own DNS servers with public ones, which finds a server that is dead, slow or returning errors.</p>
+<p>The Captive portal / HTTP row recognises a network that redirects you to a sign-in page. Private DNS shows whether that setting is on and whether the network blocks it, and Android connectivity shows whether the network has passed Android's own test.</p>
+<p><a class="get" href="https://play.google.com/store/apps/details?id=com.extrosy.wirevitals">Get WireVitals on Google Play</a> · <a href="/wirevitals/">What it checks</a></p>
+</div>
+
+<footer>© 2026 Extrosy LLC · <a href="/wirevitals/">WireVitals</a> · <a href="/tips/">All tips</a> · <a href="/wirevitals/privacy/">Privacy</a> · <a href="/">extrosy.com</a></footer>
+
+</body>
+</html>
