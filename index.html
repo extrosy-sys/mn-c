@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Extrosy: private camera, creative and network apps</title>
-<meta name="description" content="Extrosy makes camera, creative and network apps that run on your device, with no accounts, no analytics and no cloud. SilkShutter, WireVitals and Burstwright.">
+<title>Extrosy: Android apps for photos, home internet and fireworks</title>
+<meta name="description" content="Extrosy makes Android apps for long-exposure photos, home internet problems and fireworks shows. None of them needs an account.">
 <link rel="canonical" href="https://extrosy.com/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Extrosy">
 <meta property="og:title" content="Extrosy">
-<meta property="og:description" content="Private camera, creative and network apps that run on your device, with no accounts, no analytics and no cloud.">
+<meta property="og:description" content="Android apps for long-exposure photos, home internet problems and fireworks shows. None of them needs an account.">
 <meta property="og:image" content="https://extrosy.com/silkshutter/img/hero.jpg">
 <meta property="og:image:width" content="1237">
 <meta property="og:image:height" content="2200">
@@ -147,13 +147,6 @@
   .app.wide { grid-column: 1 / -1; }
   .app.wide p.desc { max-width: 44rem; }
 
-  /* ---------- ethos ---------- */
-  .ethos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); margin-top: 2.4rem; }
-  .tenet { background: var(--panel); padding: 1.5rem; }
-  .tenet .n { font-family: var(--mono); color: var(--accent); font-size: 0.75rem; letter-spacing: 0.15em; }
-  .tenet h3 { font-size: 1.05rem; margin: 0.6rem 0 0.4rem; font-weight: 700; }
-  .tenet p { font-size: 0.92rem; color: var(--dim); }
-
   footer { border-top: 1px solid var(--line); padding: 2.5rem 0 3.5rem; font-size: 0.85rem; color: var(--dim); }
   footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1rem; }
 
@@ -161,7 +154,6 @@
     .apps { grid-template-columns: 1fr; }
     .featured .inner { grid-template-columns: 1fr; }
     .featured .shot { justify-self: start; }
-    .ethos { grid-template-columns: 1fr; }
   }
 </style>
 </head>
@@ -169,11 +161,11 @@
 
 <header class="wrap">
   <p class="brand"><b>Extrosy</b></p>
-  <h1>Camera and network apps <span class="hl">that keep your data on your device</span></h1>
+  <h1>Android apps for <span class="hl">photos, home internet and fireworks</span></h1>
   <p class="tagline">
-    Extrosy makes small, focused apps that use <b>your phone's camera and processing
-    power to do work that used to need dedicated equipment</b>. The camera apps work fully
-    offline, and no app needs an account, analytics or the cloud.
+    Extrosy is a small company in Minnesota with three Android apps. SilkShutter takes
+    long-exposure photos, WireVitals finds out what's wrong with your internet, and
+    Burstwright lets you design fireworks shows.
   </p>
 </header>
 
@@ -198,9 +190,9 @@
               Take real long-exposure photos without a tripod or ND filters.
               SilkShutter records a stream of short, sharp frames, aligns each one
               to cancel out hand shake, and blends them on the GPU into a single
-              photo. Get <b>silky waterfalls, light trails and disappearing
-              crowds</b>, live while you shoot or from any video you import.
-              Output up to 8K, with finishing tools built in.
+              photo. <b>Moving water turns smooth and car lights become trails.</b>
+              You can shoot live or use a video you already have. Output goes up to
+              8K, and you can sharpen and filter the photo in the app.
             </p>
             <p class="more"><a href="/silkshutter/">View SilkShutter &rarr;</a></p>
           </div>
@@ -221,7 +213,7 @@
             <p class="platform">ANDROID</p>
             <p class="desc">
               Find out why your internet is slow. WireVitals runs up to 27 checks in about a
-              minute and <b>tells you in plain English what's wrong</b>. It can also
+              minute and <b>tells you what's wrong</b>. It can also
               monitor your connection for hours to catch problems that come and go.
               Includes a two-device test, a Wi-Fi analyser and 23 network tools.
             </p>
@@ -260,27 +252,16 @@
   </div>
 </section>
 
-<section id="ethos">
+<section id="privacy">
   <div class="wrap">
-    <p class="label">Our approach</p>
-    <h2>Private by design</h2>
-    <div class="ethos">
-      <div class="tenet">
-        <span class="n">ON YOUR DEVICE</span>
-        <h3>Everything runs on your device</h3>
-        <p>Capture, processing and output all happen on your device's own GPU. Every camera app works in airplane mode. WireVitals contacts only the test servers listed in its privacy policy.</p>
-      </div>
-      <div class="tenet">
-        <span class="n">NO ACCOUNT</span>
-        <h3>No sign-up required</h3>
-        <p>No accounts, no analytics and no tracking. Your photos are saved to your gallery and nowhere else.</p>
-      </div>
-      <div class="tenet">
-        <span class="n">FULL CONTROL</span>
-        <h3>Built for serious use</h3>
-        <p>Manual controls, full-quality output and proper metadata. These apps are built to work like camera equipment.</p>
-      </div>
-    </div>
+    <p class="label">Privacy</p>
+    <h2>What the apps do with your data</h2>
+    <p class="lede">
+      None of the apps needs an account, and none has ads or tracking. SilkShutter goes online
+      only for Google Play purchases, and Burstwright can't go online at all. WireVitals has to
+      contact outside servers to test your connection, and its
+      <a href="/wirevitals/privacy/">privacy policy</a> lists each one.
+    </p>
   </div>
 </section>
 
