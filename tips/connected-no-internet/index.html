@@ -5,13 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>How to fix Wi-Fi that says &quot;Connected, no internet&quot; | Extrosy</title>
 <link rel="canonical" href="https://extrosy.com/tips/connected-no-internet/">
-<meta name="description" content="The message means the Wi-Fi link is up but something beyond it is not working. This explains how to tell whether the router, the name lookup or the provider is at fault, and what to change for each.">
+<meta name="description" content="Your phone has joined the Wi-Fi but can&#x27;t get online. Here is how to work out whether the phone, the router or your provider is to blame, and how to fix it.">
 <meta property="og:title" content="How to fix Wi-Fi that says &quot;Connected, no internet&quot; | Extrosy">
-<meta property="og:description" content="The message means the Wi-Fi link is up but something beyond it is not working. This explains how to tell whether the router, the name lookup or the provider is at fault, and what to change for each.">
+<meta property="og:description" content="Your phone has joined the Wi-Fi but can&#x27;t get online. Here is how to work out whether the phone, the router or your provider is to blame, and how to fix it.">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://extrosy.com/tips/connected-no-internet/">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Article","headline":"How to fix Wi-Fi that says \"Connected, no internet\"","description":"The message means the Wi-Fi link is up but something beyond it is not working. This explains how to tell whether the router, the name lookup or the provider is at fault, and what to change for each.","datePublished":"2026-12-29","dateModified":"2026-12-29","mainEntityOfPage":"https://extrosy.com/tips/connected-no-internet/","author":{"@type":"Organization","name":"Extrosy LLC","url":"https://extrosy.com/"},"publisher":{"@type":"Organization","name":"Extrosy LLC","url":"https://extrosy.com/"}}
+{"@context":"https://schema.org","@type":"Article","headline":"How to fix Wi-Fi that says \"Connected, no internet\"","description":"Your phone has joined the Wi-Fi but can't get online. Here is how to work out whether the phone, the router or your provider is to blame, and how to fix it.","datePublished":"2026-12-29","dateModified":"2026-12-29","mainEntityOfPage":"https://extrosy.com/tips/connected-no-internet/","author":{"@type":"Organization","name":"Extrosy LLC","url":"https://extrosy.com/"},"publisher":{"@type":"Organization","name":"Extrosy LLC","url":"https://extrosy.com/"}}
 </script>
 <style>
   :root { color-scheme: light dark; }
@@ -40,33 +40,28 @@
 <h1>How to fix Wi-Fi that says &quot;Connected, no internet&quot;</h1>
 <p class="meta">Extrosy · 29 December 2026</p>
 
-<p class="lead">When a phone shows "Connected, no internet", it has joined the Wi-Fi network, but the test connection it makes to the internet has failed. The fault is somewhere between the router and the wider internet, and testing each step in order will show where.</p>
+<p class="lead">Your phone shows this message when it has joined the Wi-Fi but can't get out to the internet through it. Restarting the router often clears it. If the message comes back, a few quick tests will tell you where the problem is.</p>
 
-<h2>What has to work after Wi-Fi connects</h2>
-<p>Your device first has to reach the router. The router then has to reach your provider, and the provider has to reach the rest of the internet. Your device also needs DNS, the service that turns a name such as example.com into the numeric address computers use. When DNS fails, almost every site and app stops working even though the line itself is fine.</p>
-<p>Hotels, cafes and other public networks add one more step, because they often block everything until you accept their terms on a sign-in page.</p>
+<h2>Try a second device first</h2>
+<p>See whether a laptop or another phone works on the same Wi-Fi. Turn off mobile data on any phone you test with, or it may quietly use that and look as if the Wi-Fi is fine.</p>
+<p>If only one device has the problem, make it forget the Wi-Fi network and join again. On an Android phone, look in the network settings for Private DNS as well and set it to Automatic. If someone has typed in a server there and the phone can't reach it, you get this same message.</p>
+<p>In a hotel or cafe, the network may be waiting for you to accept its terms. Open a browser and go to any site, and the sign-in page will normally appear.</p>
 
-<h2>Finding the step that fails</h2>
-<p>Check whether a second device on the same Wi-Fi has the same trouble. If the second device works, the fault is in the first one, and you can go straight to the advice for a single device below. On a phone, turn mobile data off while you test, because the phone may be using it in place of the Wi-Fi.</p>
-<p>If every device is affected, use a computer on the same network:</p>
-<ul>
-  <li>Open the router's settings page, using the address printed on its label. If the page does not load, the trouble is in the router or the link to it.</li>
-  <li>If the page loads, open a command window and type <code>ping 8.8.8.8</code>, which contacts one of Google's public servers by number. If replies come back but websites do not open, DNS is the likely cause.</li>
-  <li>If there are no replies, the router has probably lost its connection to the provider. The status page in the router's settings usually shows whether it has an internet connection.</li>
-</ul>
+<h2>When nothing in the house can get online</h2>
+<p>Sit down at a computer on the same network and open the router's settings page. The address is usually printed on the router's label. If the page won't load, unplug the router for 30 seconds, plug it back in and give it a few minutes to start.</p>
+<p>If the page does load, the router is running, so the next thing to test is the line. Open a command window and type <code>ping 8.8.8.8</code>. That number belongs to Google, and it normally answers anyone who asks.</p>
 
-<h2>What to change</h2>
-<ul>
-  <li>For a single device, forget the Wi-Fi network and join it again. On Android, also look for Private DNS in the network settings and set it to Automatic, because a private DNS server that cannot be reached causes this same message.</li>
-  <li>For a router that does not answer, unplug it for 30 seconds, plug it back in and give it a few minutes to start.</li>
-  <li>For DNS, restart the router first. If the fault returns, enter a public DNS server, such as 8.8.8.8 or 1.1.1.1, in the router's internet settings.</li>
-  <li>For a lost provider connection, check the cable between the modem and the wall, then restart the modem and, once it is running, the router. If that does not help, use mobile data to look for an outage notice from the provider before you call.</li>
-  <li>On a public network, open a browser and go to any site, which normally brings up the sign-in page.</li>
-</ul>
+<h2>Google answers but websites won't open</h2>
+<p>This is nearly always a DNS problem. DNS is the service that looks up a name like example.com and finds the number computers use to reach it. Your line is working, but your devices can't look anything up.</p>
+<p>Restart the router if you haven't already. If the problem returns, find the DNS setting on the router's internet page and enter 8.8.8.8 or 1.1.1.1, which are free public DNS servers run by Google and Cloudflare. Some routers supplied by internet providers don't let you change it.</p>
+
+<h2>Google doesn't answer</h2>
+<p>The router has probably lost its connection to your provider, and its status page will usually say so. Check that the cable from the modem to the wall is tight. Then restart the modem, wait until its lights settle, and restart the router.</p>
+<p>If you're still offline after that, turn mobile data back on and look for an outage notice on your provider's website before you spend time on the phone with them.</p>
 
 <div class="box">
-<p><strong>What WireVitals shows.</strong> Check Internet tests these steps separately and gives each its own row. Gateway ping shows whether you can reach your own router, and Internet ping shows whether servers beyond it answer. DNS (system resolver) times lookups of well-known names, and DNS cross-check compares your network's own DNS servers with public ones, which finds a server that is dead, slow or returning errors.</p>
-<p>The Captive portal / HTTP row recognises a network that redirects you to a sign-in page. Private DNS shows whether that setting is on and whether the network blocks it, and Android connectivity shows whether the network has passed Android's own test.</p>
+<p><strong>What WireVitals shows.</strong> Check Internet runs these tests for you and takes about a minute. The Gateway ping row tells you whether your phone can reach the router, and Internet ping tells you whether anything answers beyond it. The two DNS rows show whether names can be looked up, and whether your network's own DNS servers are slow or not answering.</p>
+<p>There are also rows for a network that sends you to a sign-in page (Captive portal / HTTP) and for the Private DNS setting, including whether the network blocks it.</p>
 <p><a class="get" href="https://play.google.com/store/apps/details?id=com.extrosy.wirevitals">Get WireVitals on Google Play</a> · <a href="/wirevitals/">What it checks</a></p>
 </div>
 
