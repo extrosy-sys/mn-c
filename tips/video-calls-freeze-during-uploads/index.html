@@ -11,7 +11,7 @@
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://extrosy.com/tips/video-calls-freeze-during-uploads/">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Article","headline":"Why video calls freeze while another device is uploading","description":"A fast connection can still freeze video calls when a backup or large upload is running, because the upload fills the line and delays everything else. A router setting prevents it.","datePublished":"2026-12-19","dateModified":"2026-12-19","mainEntityOfPage":"https://extrosy.com/tips/video-calls-freeze-during-uploads/","author":{"@type":"Organization","name":"Extrosy LLC","url":"https://extrosy.com/"},"publisher":{"@type":"Organization","name":"Extrosy LLC","url":"https://extrosy.com/"}}
+{"@context":"https://schema.org","@type":"Article","headline":"Why video calls freeze while another device is uploading","description":"A fast connection can still freeze video calls when a backup or large upload is running, because the upload fills the line and delays everything else. A router setting prevents it.","datePublished":"2026-12-19","dateModified":"2026-12-31","mainEntityOfPage":"https://extrosy.com/tips/video-calls-freeze-during-uploads/","author":{"@type":"Organization","name":"Extrosy LLC","url":"https://extrosy.com/"},"publisher":{"@type":"Organization","name":"Extrosy LLC","url":"https://extrosy.com/"}}
 </script>
 <style>
   :root { color-scheme: light dark; }
@@ -32,6 +32,22 @@
   li.tip p { margin: 0.3rem 0 0; }
   footer { margin-top: 3rem; font-size: 0.85rem; color: #888; }
   .back { font-size: 0.9rem; }
+
+  figure { margin: 1.5rem auto; max-width: 480px; }
+  figure img { display: block; width: 100%; height: auto; border: 1px solid #ccc; border-radius: 8px; }
+  figure svg { display: block; width: 100%; height: auto; }
+  figcaption { color: #666; font-size: 0.88rem; line-height: 1.45; margin-top: 0.5rem; }
+  .box figure { max-width: 400px; margin: 1rem auto; }
+  svg text { font-family: inherit; font-size: 13.5px; fill: currentColor; }
+  svg .b { font-weight: 600; } svg .m { text-anchor: middle; } svg .s { font-size: 12.5px; }
+  svg .bx { fill: rgba(31,78,121,0.10); stroke: #1f4e79; stroke-width: 1.3; }
+  svg .ln { stroke: currentColor; stroke-width: 1.5; fill: none; opacity: 0.65; }
+  svg .hd { fill: currentColor; opacity: 0.65; }
+  svg .bad { stroke: #c0392b; stroke-width: 3; fill: none; stroke-linecap: round; }
+  svg .no { fill: #c0392b; } svg .up { fill: #3b78b5; } svg .call { fill: #e08a1e; }
+  svg .dot { fill: #1f4e79; } svg .dott { fill: #fff; font-weight: 600; text-anchor: middle; }
+  @media (prefers-color-scheme: dark) { figcaption { color: #aaa; } figure img { border-color: #444; }
+         svg .bx { fill: rgba(123,184,255,0.13); stroke: #7bb8ff; } svg .bad { stroke: #ff7b6b; } svg .no { fill: #ff7b6b; } }
 </style>
 </head>
 <body>
@@ -45,6 +61,7 @@
 <h2>Why a full line delays a call</h2>
 <p>A speed test reports how much data the line can move each second. A call depends on a different measure, which is how long each small piece of sound takes to arrive. That time is called latency, and a call needs it to be short and to stay about the same from one moment to the next.</p>
 <p>When a device sends data as fast as the line allows, the data that cannot be sent yet waits in a queue inside the router or modem, and the call's data waits in the same queue. Latency that is normally about 20 milliseconds can rise to several hundred, which is enough to make a call stutter or freeze. Uploads cause this more often than downloads because the upload speed of a home connection is usually much lower, so it takes less to fill it.</p>
+<figure><svg viewBox="0 0 360 188" role="img" aria-label="On a quiet line the call&#x27;s data goes straight through the router. During an upload it waits behind a queue of upload data."><text x="4" y="14" class="b">Quiet line</text><rect class="bx" x="70" y="24" width="200" height="40" rx="6"/><rect class="call" x="248" y="33" width="10" height="22" rx="3"/><text x="4" y="48" class="s">Devices</text><path class="ln" d="M50 44H63"/><path class="hd" d="M68 44l-7 -4v8z"/><path class="ln" d="M272 44H291"/><path class="hd" d="M296 44l-7 -4v8z"/><text x="302" y="48" class="s">Internet</text><text x="4" y="92" class="b">While something uploads</text><rect class="bx" x="70" y="102" width="200" height="40" rx="6"/><rect class="call" x="78" y="111" width="10" height="22" rx="3"/><rect class="up" x="94" y="111" width="24" height="22" rx="3"/><rect class="up" x="122" y="111" width="24" height="22" rx="3"/><rect class="up" x="150" y="111" width="24" height="22" rx="3"/><rect class="up" x="178" y="111" width="24" height="22" rx="3"/><rect class="up" x="206" y="111" width="24" height="22" rx="3"/><rect class="up" x="234" y="111" width="24" height="22" rx="3"/><text x="4" y="126" class="s">Devices</text><path class="ln" d="M50 122H63"/><path class="hd" d="M68 122l-7 -4v8z"/><path class="ln" d="M272 122H291"/><path class="hd" d="M296 122l-7 -4v8z"/><text x="302" y="126" class="s">Internet</text><rect class="call" x="70" y="164" width="10" height="14" rx="2"/><text x="86" y="176" class="s">Call</text><rect class="up" x="130" y="164" width="24" height="14" rx="2"/><text x="160" y="176" class="s">Upload</text></svg><figcaption>The queue inside the router. The call's data has to wait for all the upload data ahead of it.</figcaption></figure>
 
 <h2>Confirming that this is the cause</h2>
 <p>Measure the latency once while the line is quiet and again while a large upload is running. An increase of up to about 30 milliseconds is normal. An increase of several hundred milliseconds means the queue is the problem.</p>
@@ -58,6 +75,7 @@
 
 <div class="box">
 <p><strong>What WireVitals shows.</strong> Check Internet measures latency during its download and upload tests as well as before them. Opening the Download speed or Upload speed row shows the latency with the line idle beside the latency at full speed, with a chart of both over time, and the result states whether a full line adds latency on your connection. Running the check again after changing the router setting shows how much the change helped.</p>
+<figure><img src="/tips/img/upload-latency.webp" width="800" height="511" loading="lazy" alt="WireVitals Upload speed row: 124.3 Mbps, a full line adds 48 ms of latency, with a chart of both"><figcaption>The orange line is latency during an upload test. On this connection a full line added 48 ms.</figcaption></figure>
 <p><a class="get" href="https://play.google.com/store/apps/details?id=com.extrosy.wirevitals">Get WireVitals on Google Play</a> · <a href="/wirevitals/">What it checks</a></p>
 </div>
 

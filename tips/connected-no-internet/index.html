@@ -11,7 +11,7 @@
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://extrosy.com/tips/connected-no-internet/">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Article","headline":"How to fix Wi-Fi that says \"Connected, no internet\"","description":"Your phone has joined the Wi-Fi but can't get online. Here is how to work out whether the phone, the router or your provider is to blame, and how to fix it.","datePublished":"2026-12-29","dateModified":"2026-12-29","mainEntityOfPage":"https://extrosy.com/tips/connected-no-internet/","author":{"@type":"Organization","name":"Extrosy LLC","url":"https://extrosy.com/"},"publisher":{"@type":"Organization","name":"Extrosy LLC","url":"https://extrosy.com/"}}
+{"@context":"https://schema.org","@type":"Article","headline":"How to fix Wi-Fi that says \"Connected, no internet\"","description":"Your phone has joined the Wi-Fi but can't get online. Here is how to work out whether the phone, the router or your provider is to blame, and how to fix it.","datePublished":"2026-12-29","dateModified":"2026-12-31","mainEntityOfPage":"https://extrosy.com/tips/connected-no-internet/","author":{"@type":"Organization","name":"Extrosy LLC","url":"https://extrosy.com/"},"publisher":{"@type":"Organization","name":"Extrosy LLC","url":"https://extrosy.com/"}}
 </script>
 <style>
   :root { color-scheme: light dark; }
@@ -32,6 +32,22 @@
   li.tip p { margin: 0.3rem 0 0; }
   footer { margin-top: 3rem; font-size: 0.85rem; color: #888; }
   .back { font-size: 0.9rem; }
+
+  figure { margin: 1.5rem auto; max-width: 480px; }
+  figure img { display: block; width: 100%; height: auto; border: 1px solid #ccc; border-radius: 8px; }
+  figure svg { display: block; width: 100%; height: auto; }
+  figcaption { color: #666; font-size: 0.88rem; line-height: 1.45; margin-top: 0.5rem; }
+  .box figure { max-width: 400px; margin: 1rem auto; }
+  svg text { font-family: inherit; font-size: 13.5px; fill: currentColor; }
+  svg .b { font-weight: 600; } svg .m { text-anchor: middle; } svg .s { font-size: 12.5px; }
+  svg .bx { fill: rgba(31,78,121,0.10); stroke: #1f4e79; stroke-width: 1.3; }
+  svg .ln { stroke: currentColor; stroke-width: 1.5; fill: none; opacity: 0.65; }
+  svg .hd { fill: currentColor; opacity: 0.65; }
+  svg .bad { stroke: #c0392b; stroke-width: 3; fill: none; stroke-linecap: round; }
+  svg .no { fill: #c0392b; } svg .up { fill: #3b78b5; } svg .call { fill: #e08a1e; }
+  svg .dot { fill: #1f4e79; } svg .dott { fill: #fff; font-weight: 600; text-anchor: middle; }
+  @media (prefers-color-scheme: dark) { figcaption { color: #aaa; } figure img { border-color: #444; }
+         svg .bx { fill: rgba(123,184,255,0.13); stroke: #7bb8ff; } svg .bad { stroke: #ff7b6b; } svg .no { fill: #ff7b6b; } }
 </style>
 </head>
 <body>
@@ -44,12 +60,14 @@
 
 <h2>Try a second device first</h2>
 <p>See whether a laptop or another phone works on the same Wi-Fi. Turn off mobile data on any phone you test with, or it may quietly use that and look as if the Wi-Fi is fine.</p>
-<p>If only one device has the problem, make it forget the Wi-Fi network and join again. On an Android phone, look in the network settings for Private DNS as well and set it to Automatic. If someone has typed in a server there and the phone can't reach it, you get this same message.</p>
+<p>If only one device has the problem, make it forget the Wi-Fi network and join again. On an Android phone, look in the network settings for Private DNS as well and set it to Automatic. If someone has typed in a server there and the phone can't reach it, websites and apps stop working. Recent Android versions then say "Private DNS server cannot be accessed" under the network's name.</p>
+<figure><img src="/tips/img/private-dns.webp" width="800" height="177" loading="lazy" alt="Android network list showing AndroidWifi with the message Private DNS server cannot be accessed"><figcaption>How Android 16 reports a Private DNS server it can't reach.</figcaption></figure>
 <p>In a hotel or cafe, the network may be waiting for you to accept its terms. Open a browser and go to any site, and the sign-in page will normally appear.</p>
 
 <h2>When nothing in the house can get online</h2>
 <p>Sit down at a computer on the same network and open the router's settings page. The address is usually printed on the router's label. If the page won't load, unplug the router for 30 seconds, plug it back in and give it a few minutes to start.</p>
 <p>If the page does load, the router is running, so the next thing to test is the line. Open a command window and type <code>ping 8.8.8.8</code>. That number belongs to Google, and it normally answers anyone who asks.</p>
+<figure><svg viewBox="0 0 360 166" role="img" aria-label="The first test reaches the router. The second reaches Google through the router and the provider. The third opens a website by name, which also needs DNS."><rect class="bx" x="4.0" y="4" width="74" height="40" rx="6"/><text x="41" y="28" class="m s">Computer</text><rect class="bx" x="97.0" y="4" width="74" height="40" rx="6"/><text x="134" y="28" class="m s">Router</text><rect class="bx" x="190.0" y="4" width="74" height="40" rx="6"/><text x="227" y="28" class="m s">Provider</text><rect class="bx" x="283.0" y="4" width="74" height="40" rx="6"/><text x="320" y="28" class="m s">Google</text><path class="ln" d="M78 24H97"/><path class="ln" d="M171 24H190"/><path class="ln" d="M264 24H283"/><circle class="dot" cx="14" cy="66" r="9"/><text x="14" y="70" class="dott">1</text><path class="ln" d="M28 66H129"/><path class="hd" d="M134 66l-7 -4v8z"/><text x="142" y="70" class="">Open the router&#x27;s page</text><circle class="dot" cx="14" cy="98" r="9"/><text x="14" y="102" class="dott">2</text><path class="ln" d="M28 98H315"/><path class="hd" d="M320 98l-7 -4v8z"/><text x="30" y="90" class="s">ping 8.8.8.8</text><circle class="dot" cx="14" cy="134" r="9"/><text x="14" y="138" class="dott">3</text><text x="30" y="138" class="">Open a website. This needs DNS as well, so if</text><text x="30" y="154" class="">only this one fails, DNS is the problem.</text></svg><figcaption>Each test reaches one step further. The first one that fails shows where the problem is.</figcaption></figure>
 
 <h2>Google answers but websites won't open</h2>
 <p>This is nearly always a DNS problem. DNS is the service that looks up a name like example.com and finds the number computers use to reach it. Your line is working, but your devices can't look anything up.</p>
@@ -60,7 +78,8 @@
 <p>If you're still offline after that, turn mobile data back on and look for an outage notice on your provider's website before you spend time on the phone with them.</p>
 
 <div class="box">
-<p><strong>What WireVitals shows.</strong> Check Internet runs these tests for you and takes about a minute. The Gateway ping row tells you whether your phone can reach the router, and Internet ping tells you whether anything answers beyond it. The two DNS rows show whether names can be looked up, and whether your network's own DNS servers are slow or not answering.</p>
+<p><strong>What WireVitals shows.</strong> Check Internet runs these tests for you. It takes about a minute on a working connection and longer on a broken one. The Gateway ping row tells you whether your phone can reach the router, and Internet ping tells you whether anything answers beyond it. The two DNS rows show whether names can be looked up, and whether your network's own DNS servers are slow or not answering.</p>
+<figure><img src="/tips/img/dns-fails.webp" width="800" height="338" loading="lazy" alt="WireVitals rows: Internet ping PASS, DNS (system resolver) FAIL"><figcaption>Two rows from a check on a connection where only DNS was broken. The internet answers, but no name can be looked up.</figcaption></figure>
 <p>There are also rows for a network that sends you to a sign-in page (Captive portal / HTTP) and for the Private DNS setting, including whether the network blocks it.</p>
 <p><a class="get" href="https://play.google.com/store/apps/details?id=com.extrosy.wirevitals">Get WireVitals on Google Play</a> · <a href="/wirevitals/">What it checks</a></p>
 </div>
