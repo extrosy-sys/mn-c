@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NAT type test: check for a Strict NAT in your browser | Extrosy</title>
+<link rel="canonical" href="https://extrosy.com/nat-type-test/">
+<meta name="description" content="Free NAT type test for console and PC gamers. One click checks your network for a Strict NAT (Type 3 on PlayStation) and shows what to change so friends can join your game.">
+<meta property="og:title" content="NAT type test: check for a Strict NAT in your browser | Extrosy">
+<meta property="og:description" content="Free NAT type test for console and PC gamers. One click checks your network for a Strict NAT (Type 3 on PlayStation) and shows what to change so friends can join your game.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Extrosy">
+<meta property="og:url" content="https://extrosy.com/nat-type-test/">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"NAT type test","description":"Free NAT type test for console and PC gamers. One click checks your network for a Strict NAT (Type 3 on PlayStation) and shows what to change so friends can join your game.","url":"https://extrosy.com/nat-type-test/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"Needs JavaScript and WebRTC","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Organization","@id":"https://extrosy.com/#org","name":"Extrosy LLC","url":"https://extrosy.com/"},"publisher":{"@id":"https://extrosy.com/#org"}}
+</script>
+<!-- No web fonts and nothing else from outside: until the button is pressed, this page contacts only extrosy.com. -->
+<style>
+  :root { color-scheme: light dark; }
+  body { font-family: -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif; line-height: 1.6;
+         max-width: 720px; margin: 0 auto; padding: 2rem 1.25rem 4rem; color: #1a1a1a; background: #fff; }
+  h1 { font-size: 1.8rem; line-height: 1.25; margin-bottom: 0.25rem; }
+  h2 { font-size: 1.2rem; margin-top: 2rem; }
+  .lead { font-size: 1.08rem; }
+  .box { border-left: 3px solid #1f4e79; padding: 0.6rem 1rem; background: rgba(31,78,121,0.07); border-radius: 4px; margin-top: 2rem; }
+  .box p { margin: 0.4rem 0; }
+  .get { display: inline-block; margin-top: 0.3rem; font-weight: 600; }
+  .play { display: inline-block; margin: 0.2rem -12px -0.4rem; }
+  .play img { display: block; height: 70px; width: auto; }
+  figure { margin: 1rem auto; max-width: 400px; }
+  figure img { display: block; width: 100%; height: auto; border: 1px solid #ccc; border-radius: 8px; }
+  figcaption { color: #666; font-size: 0.88rem; line-height: 1.45; margin-top: 0.5rem; }
+  footer { margin-top: 3rem; font-size: 0.85rem; color: #767676; }
+  .back { font-size: 0.9rem; }
+  .small { font-size: 0.88rem; color: #666; }
+
+  .test { border: 1px solid #ccd3da; border-radius: 8px; padding: 1.1rem 1.2rem; margin: 1.5rem 0; }
+  .test > p { margin: 0.8rem 0 0; }
+  #go { font: inherit; font-size: 1.05rem; font-weight: 600; color: #fff; background: #1f4e79; border: 0; border-radius: 6px;
+        padding: 0.75rem 1.5rem; min-height: 48px; cursor: pointer; }
+  #go:hover { background: #173b5c; }
+  #go:focus-visible { outline: 3px solid #e08a1e; outline-offset: 2px; }
+  #go[aria-disabled="true"] { opacity: 0.6; cursor: default; }
+  #result:empty { display: none; }
+  #result { border-top: 1px solid #ccd3da; margin-top: 1.1rem; padding-top: 1rem; }
+  #result h2 { margin: 0.5rem 0 0; font-size: 1.3rem; line-height: 1.3; }
+  #result h3 { margin: 1rem 0 0; font-size: 1rem; }
+  #result p { margin: 0.5rem 0 0; }
+  #result ul { margin: 0.3rem 0 0; padding-left: 1.2rem; }
+  #result li { margin-top: 0.3rem; }
+  .pill { display: inline-block; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.06em; padding: 0.15rem 0.55rem; border-radius: 4px; color: #0b0d10; }
+  .pill.pass { background: #3fb950; } .pill.warn { background: #eab308; } .pill.fail { background: #f85149; }
+
+  @media (prefers-color-scheme: dark) { body { color: #e6e6e6; background: #121212; } a { color: #7bb8ff; }
+         .box { background: rgba(123,184,255,0.10); } .small, figcaption { color: #aaa; } footer { color: #8c8c8c; } figure img { border-color: #444; }
+         .test, #result { border-color: #3a4149; } #go { background: #2f6ea8; } #go:hover { background: #3b7fbd; } }
+</style>
+</head>
+<body>
+<p class="back"><a href="/wirevitals/">← WireVitals</a></p>
+
+<h1>NAT type test</h1>
+<p class="lead">Check your network for a Strict NAT, the kind that stops friends joining your game and breaks party chat. The test runs in this browser, with nothing to install.</p>
+
+<div class="test">
+  <p style="margin-top:0">Use a phone or computer on the same Wi-Fi or router as your console, with any VPN turned off.</p>
+  <p><button id="go" type="button">Test my NAT type</button></p>
+  <noscript><p>The test needs JavaScript, which is off in this browser.</p></noscript>
+  <p class="small">Pressing the button sends a few small requests from your browser to public test servers run by Google (stun.l.google.com) and Cloudflare (stun.cloudflare.com). Both see your public internet address. The result stays on this page and isn't sent to Extrosy. <a href="/privacy/#website">Privacy policy</a></p>
+  <div id="result" role="status"></div>
+</div>
+
+<h2>What the test checks</h2>
+<p>Your router gives each connection a port number on your public address. This test asks two servers, run by different companies, which port they see for one connection from your browser.</p>
+<ul>
+  <li><strong>Different ports</strong> mean your network picks a new one for every destination. Other players can't tell which to use, and consoles usually call this Strict (Type 3 on PlayStation). The technical name is symmetric NAT.</li>
+  <li><strong>The same port</strong> means your network doesn't do that. Consoles usually call this Open or Moderate (Type 2 on PlayStation).</li>
+</ul>
+
+<h2>What a web page can't check</h2>
+<p>The difference between Open and Moderate is whether other players can start a connection to you. A browser can't receive that kind of connection, and it can't ask your router to open a port the way a game does, so no result here will say Open. It also can't see a second router in your home, or a provider that shares your address with other customers. Either one can give you a worse NAT type than this test suggests.</p>
+<p>The network test in your console's settings is the final answer, because it tests the connection your games use.</p>
+
+<h2>If friends still can't join</h2>
+<p>Most homes can fix this with one change in the router's settings. This guide covers the three usual causes and what to change for each: <a href="/tips/fix-strict-nat-type/">How to fix a Strict or Moderate NAT type so friends can join your game</a>.</p>
+
+<div class="box">
+<p><strong>Check the rest with WireVitals.</strong> WireVitals is an Android app that tests what this page can't. On your home Wi-Fi, it asks your router to open a port, then closes it again. It looks for a second router and for signs that your provider shares your address. Then it gives your NAT type as Open, Moderate or Strict and says what to change.</p>
+<figure><img src="/tips/img/nat-type.webp" width="800" height="327" loading="lazy" alt="WireVitals Gaming readiness row marked PASS, with NAT type Open (Xbox) / Type 2 (PlayStation)"><figcaption>The Gaming readiness result in WireVitals, on a connection with an Open NAT type.</figcaption></figure>
+<p>These checks are in the free version, which has no ads and needs no account.</p>
+<p><a class="play" href="https://play.google.com/store/apps/details?id=com.extrosy.wirevitals"><img src="/img/google-play-badge.png" alt="Get WireVitals on Google Play" width="181" height="70"></a></p>
+<p><a href="/wirevitals/">See everything WireVitals checks</a></p>
+</div>
+
+<p class="small" style="margin-top:2rem">Extrosy is not affiliated with Sony, Microsoft, Google or Cloudflare. PlayStation and Xbox are named only to explain the results. Google Play and the Google Play logo are trademarks of Google LLC.</p>
+
+<footer>© 2027 Extrosy LLC · <a href="/wirevitals/">WireVitals</a> · <a href="/tips/">All tips</a> · <a href="/privacy/">Privacy</a> · <a href="/">extrosy.com</a></footer>
+
+<script src="nat-test.js"></script>
+<script src="words.js"></script>
+<script>
+(function () {
+  'use strict';
+  var go = document.getElementById('go'), out = document.getElementById('result'), busy = false;
+  function show(r) {
+    var w = NatWords.of(r);
+    out.innerHTML = '<span class="pill ' + w.tone + '">' + w.pill + '</span><h2>' + w.title + '</h2>' +
+      w.text.map(function (t) { return '<p>' + t + '</p>'; }).join('') +
+      '<h3>What to do next</h3><ul>' + w.next.map(function (t) { return '<li>' + t + '</li>'; }).join('') + '</ul>';
+    go.textContent = 'Test again';
+  }
+  go.addEventListener('click', function () {
+    if (busy) return;
+    busy = true;
+    go.setAttribute('aria-disabled', 'true');
+    out.innerHTML = '<p>Testing. This can take up to 8 seconds if a server is slow to answer.</p>';
+    NatTest.run().then(show).then(function () { busy = false; go.removeAttribute('aria-disabled'); });
+  });
+})();
+</script>
+
+</body>
+</html>

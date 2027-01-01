@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="robots" content="noindex"><title>Tests: NAT type test</title></head>
+<body>
+<!-- Open from a local web server at the top of the repo: /_tests/nat-type-test.html
+     Add ?fake to also run the browser against _tests/fake_stun.py. GitHub Pages leaves out folders that start with "_". -->
+<pre id="out">running</pre>
+<script src="/nat-type-test/nat-test.js"></script>
+<script src="/nat-type-test/words.js"></script>
+<script>
+'use strict';
+var lines = [], failed = 0;
+function eq(name, got, want) {
+  var ok = JSON.stringify(got) === JSON.stringify(want);
+  if (!ok) failed++;
+  lines.push((ok ? 'pass  ' : 'FAIL  ') + name + (ok ? '' : '\n        got  ' + JSON.stringify(got) + '\n        want ' + JSON.stringify(want)));
+}
+
+// Candidate lines in the shape browsers write them, with made-up addresses.
+var G = 'stun:stun.l.google.com:19302', C = 'stun:stun.cloudflare.com:3478';
+function srflx(ip, port, url, raddr, rport) {
+  return NatTest.parse('candidate:1 1 udp 1677729535 ' + ip + ' ' + port + ' typ srflx raddr ' + (raddr || '0.0.0.0') + ' rport ' + (rport || 0) + ' generation 0', url);
+}
+function host(ip, port) { return NatTest.parse('candidate:2 1 udp 2113937151 ' + ip + ' ' + port + ' typ host generation 0'); }
+var HOST = host('0aa1bb2c-0000-4000-8000-000000000001.local', 50000);
+
+function seen(more) {
+  var o = { supported: true, online: true, cellular: false, finished: true, waited: false, shared: [], alone: [[], []] };
+  for (var k in more) o[k] = more[k];
+  return o;
+}
+var aloneBoth = [[srflx('192.0.2.10', 41001, G)], [srflx('192.0.2.10', 41002, C)]];
+function kind(more) { return NatTest.classify(seen(more)).kind; }
+
+eq('parse: a server-seen address', srflx('192.0.2.10', 40000, G, '10.0.0.5', 50000),
+  { protocol: 'udp', address: '192.0.2.10', port: 40000, type: 'srflx', base: '10.0.0.5|50000', url: G });
+eq('parse: an "a=" line works too', NatTest.parse('a=candidate:1 1 UDP 1 192.0.2.10 40000 typ host').type, 'host');
+eq('parse: an empty line is nothing', NatTest.parse(''), null);
+
+eq('same port', NatTest.classify(seen({ shared: [HOST, srflx('192.0.2.10', 40000, G)], alone: aloneBoth })), { kind: 'same', ports: [40000], cellular: false });
+eq('same port, reported once per server', kind({ shared: [srflx('192.0.2.10', 40000, G), srflx('192.0.2.10', 40000, C)], alone: aloneBoth }), 'same');
+eq('different port', NatTest.classify(seen({ shared: [HOST, srflx('192.0.2.10', 40000, G), srflx('192.0.2.10', 40777, C)], alone: aloneBoth })), { kind: 'strict', ports: [40000, 40777], cellular: false });
+eq('different port, browser does not name the server', kind({ shared: [srflx('192.0.2.10', 40000), srflx('192.0.2.10', 40777)] }), 'strict');
+eq('different port is known before the connection finishes', kind({ finished: false, shared: [srflx('192.0.2.10', 40000, G), srflx('192.0.2.10', 40777, C)] }), 'strict');
+eq('different public address', kind({ shared: [srflx('192.0.2.10', 40000, G), srflx('198.51.100.7', 40000, C)], alone: aloneBoth }), 'strict-address');
+eq('two network cards are not compared with each other', kind({ shared: [srflx('192.0.2.10', 40000, G, '10.0.0.5', 50000), srflx('192.0.2.10', 40009, G, '10.0.0.6', 50001)], alone: aloneBoth }), 'same');
+eq('two answers from one server are not compared', kind({ shared: [srflx('192.0.2.10', 40000, G), srflx('192.0.2.10', 40009, G)], alone: aloneBoth }), 'same');
+
+eq('first server silent', kind({ shared: [HOST, srflx('192.0.2.10', 40000, C)], alone: [[HOST], aloneBoth[1]] }), 'one-silent');
+eq('second server silent', kind({ shared: [HOST, srflx('192.0.2.10', 40000, G)], alone: [aloneBoth[0], [HOST]] }), 'one-silent');
+eq('time ran out before the comparison finished', kind({ finished: false, shared: [srflx('192.0.2.10', 40000, G)], alone: aloneBoth }), 'one-silent');
+eq('never finishes, but both servers answered and it was given longer', kind({ finished: false, waited: true, shared: [srflx('192.0.2.10', 40000, G)], alone: aloneBoth }), 'same');
+eq('servers answered alone but not together', kind({ shared: [HOST], alone: aloneBoth }), 'one-silent');
+
+eq('no answer', kind({ shared: [HOST], alone: [[HOST], [HOST]] }), 'no-answer');
+eq('no answer and the browser is offline', kind({ online: false, shared: [HOST] }), 'offline');
+eq('browser gives nothing at all', kind({}), 'hidden');
+eq('no WebRTC', kind({ supported: false }), 'no-webrtc');
+eq('a TCP candidate is not a UDP answer', kind({ shared: [NatTest.parse('candidate:1 1 tcp 1 192.0.2.10 9 typ srflx raddr 0.0.0.0 rport 0')] }), 'no-answer');
+
+var V6 = srflx('2001:db8::10', 40000, G);
+eq('IPv6 only', kind({ shared: [HOST, V6], alone: [[V6], [V6]] }), 'ipv6-only');
+eq('IPv6 as well as IPv4: IPv4 decides', kind({ shared: [V6, srflx('192.0.2.10', 40000, G), srflx('192.0.2.10', 40777, C)], alone: aloneBoth }), 'strict');
+eq('IPv6 addresses that differ say nothing about IPv4', kind({ shared: [V6, srflx('2001:db8::11', 40001, C), srflx('192.0.2.10', 40000, G)], alone: aloneBoth }), 'same');
+
+eq('the device has the public address itself', kind({ shared: [host('192.0.2.10', 50000)] }), 'direct');
+eq('a home address is not public', ['10.0.0.5', '172.16.0.5', '192.168.1.5', '100.64.0.5', '169.254.0.5', '127.0.0.1', '192.0.2.10'].map(NatTest.isPublicV4), [false, false, false, false, false, false, true]);
+eq('mobile data is passed on', NatTest.classify(seen({ cellular: true, shared: [srflx('192.0.2.10', 40000, G)], alone: aloneBoth })).cellular, true);
+
+['no-webrtc', 'offline', 'strict', 'strict-address', 'same', 'one-silent', 'direct', 'ipv6-only', 'hidden', 'no-answer'].forEach(function (k) {
+  [false, true].forEach(function (cell) {
+    var w = NatWords.of({ kind: k, ports: [40000, 40777], cellular: cell });
+    eq('words for ' + k + (cell ? ' on mobile data' : ''), [!!w.pill, !!w.title, w.text.length > 0, w.next.length > 0, /undefined|\bnull\b/.test(JSON.stringify(w))], [true, true, true, true, false]);
+  });
+});
+function onMobile(k) { return NatWords.of({ kind: k, ports: [1, 2], cellular: true }).title.indexOf('mobile network') > 0; }
+eq('mobile data changes the message only when something was measured', ['same', 'strict', 'strict-address', 'direct', 'no-answer', 'hidden', 'offline'].map(onMobile), [true, true, true, true, false, false, false]);
+var titles = ['strict', 'same', 'no-answer', 'one-silent', 'ipv6-only', 'hidden', 'no-webrtc', 'offline', 'direct', 'strict-address'].map(function (k) { return NatWords.of({ kind: k, ports: [1, 2] }).text[0]; });
+eq('each case has its own message', new Set(titles).size, titles.length);
+
+function report() { document.getElementById('out').textContent = lines.join('\n') + '\n\n' + (failed ? failed + ' FAILED of ' : 'ALL PASSED: ') + lines.length; document.title = failed ? 'FAILED' : 'PASSED'; }
+
+function fake(a, b) { return NatTest.run({ servers: [a, b].map(function (p) { return { name: String(p), url: 'stun:127.0.0.1:' + p }; }) }); }
+
+// run() against a stand-in for the browser's WebRTC, for cases a real browser can't be put into here.
+async function withPC(PC, options) {
+  var real = window.RTCPeerConnection;
+  window.RTCPeerConnection = PC;
+  try { return (await NatTest.run(options)).kind; } finally { window.RTCPeerConnection = real; }
+}
+function pcThat(emit) {      // emit(urls) gives [candidate lines, finishes]
+  return function (config) {
+    var pc = this, plan = emit(config.iceServers.map(function (s) { return s.urls; }));
+    pc.createDataChannel = pc.close = function () {};
+    pc.createOffer = function () { return Promise.resolve({}); };
+    pc.setLocalDescription = function () {
+      setTimeout(function () {
+        plan[0].forEach(function (l) { pc.onicecandidate({ candidate: { candidate: l } }); });
+        if (plan[1]) pc.onicecandidate({ candidate: null });
+      }, 5);
+      return Promise.resolve();
+    };
+  };
+}
+var ONE = 'candidate:1 1 udp 1 192.0.2.10 40000 typ srflx raddr 0.0.0.0 rport 0';
+(async function () {
+  var quick = { deadlineMs: 400, graceMs: 50 };
+  eq('run: IPv6 never settles, so the shared connection never finishes', await withPC(pcThat(function (u) { return [[ONE], u.length === 1]; }), quick), 'same');
+  eq('run: one server never answers and nothing finishes', await withPC(pcThat(function (u) { return [u[0] === NatTest.SERVERS[0].url ? [ONE] : [], false]; }), quick), 'one-silent');
+  eq('run: the browser gives nothing', await withPC(pcThat(function () { return [[], true]; }), quick), 'hidden');
+  eq('run: WebRTC refuses to start', await withPC(function () { throw new Error('off'); }, quick), 'no-webrtc');
+  eq('run: no WebRTC', await withPC(undefined, quick), 'no-webrtc');
+  if (location.search !== '?fake') { report(); return; }
+    for (var t of [['one port kept', 3481, 3482, 'same'], ['a port per destination', 3481, 3483, 'strict'], ['two public addresses', 3481, 3484, 'strict-address'],
+                   ['second server silent', 3481, 3485, 'one-silent'], ['first server silent', 3485, 3481, 'one-silent'], ['both silent', 3485, 3485, 'no-answer']]) {
+      var t0 = performance.now(), r = await fake(t[1], t[2]);
+      eq('browser, ' + t[0] + ' (' + ((performance.now() - t0) / 1000).toFixed(1) + ' s, ports ' + r.ports.join(' and ') + ')', r.kind, t[3]);
+    }
+  report();
+})();
+</script>
+</body>
+</html>
